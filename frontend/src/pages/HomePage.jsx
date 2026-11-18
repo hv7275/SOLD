@@ -36,37 +36,51 @@ export const HomePage = () => {
     <div className="space-y-16 pb-16">
       
       {/* Hero Banner Section */}
-      <section className="relative overflow-hidden bg-slate-900 text-white rounded-3xl mx-4 sm:mx-8 mt-6 shadow-xl">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center min-h-[460px]">
+      <section className="relative overflow-hidden bg-midnight text-white rounded-3xl mx-4 sm:mx-8 mt-6 shadow-2xl border border-midnight-50">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center min-h-[480px]">
           <div className="p-8 sm:p-12 lg:p-16 space-y-6 z-10">
-            <span className="inline-flex items-center gap-2 bg-sky-500/20 text-sky-400 border border-sky-400/30 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
+            {/* Deep Ocean Blue Pill Badge with Bright Blue Text */}
+            <span className="badge-ocean-pill">
+              <Sparkles className="w-3.5 h-3.5 text-electric" />
               {heroBanner?.badge || 'Affordable Essentials'}
             </span>
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-              {heroBanner?.title || 'Everyday Quality Clothing, Fair Pricing.'}
+            
+            {/* Pure White Headline with Champagne Gold Luxury Accent */}
+            <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+              {heroBanner?.title ? (
+                heroBanner.title
+              ) : (
+                <>
+                  Everyday Quality Clothing, <span className="accent-serif">Fair Pricing</span>.
+                </>
+              )}
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+            
+            {/* Muted Slate Body Text */}
+            <p className="text-muted-slate text-sm sm:text-base leading-relaxed max-w-xl">
               {heroBanner?.subtitle || 'Premium cotton T-shirts, linen shirts, and comfortable chinos strictly between ₹299 and ₹1,499.'}
             </p>
+            
+            {/* Primary Pure White Button & Warm Terracotta / Olive Accents */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 to={heroBanner?.cta_link || '/shop'}
-                className="inline-flex items-center gap-2 bg-white text-slate-900 font-bold px-6 py-3.5 rounded-xl hover:bg-sky-400 hover:text-slate-950 transition text-sm shadow-lg shadow-black/20"
+                className="btn-primary-white"
               >
-                {heroBanner?.cta_text || 'Shop All Styles'} <ArrowRight className="w-4 h-4" />
+                {heroBanner?.cta_text || 'Shop All Styles'} <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
-              <div className="text-xs text-slate-400 flex flex-col">
-                <span className="font-bold text-white text-sm">Under ₹1,499</span>
-                <span>Direct-to-consumer value</span>
+              
+              <div className="text-xs flex flex-col">
+                <span className="font-serif italic text-champagne text-sm font-semibold">Under ₹1,499</span>
+                <span className="text-muted-slate text-[11px]">Direct-to-consumer value</span>
               </div>
             </div>
           </div>
 
           {/* Hero Banner Visual Emblem */}
-          <div className="relative h-full min-h-[280px] lg:min-h-[460px] w-full flex items-center justify-center p-8 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/40">
+          <div className="relative h-full min-h-[280px] lg:min-h-[480px] w-full flex items-center justify-center p-8 bg-gradient-to-br from-midnight via-midnight to-ocean/30">
             <div className="relative flex items-center justify-center group">
-              <div className="absolute inset-0 bg-sky-500/10 rounded-full blur-2xl group-hover:bg-amber-500/10 transition duration-700" />
+              <div className="absolute inset-0 bg-champagne/10 rounded-full blur-3xl group-hover:bg-electric/10 transition duration-700" />
               <img
                 src={heroImg}
                 alt="SOLDOUT Everyday Quality Clothing"
@@ -122,42 +136,46 @@ export const HomePage = () => {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <Link
             to="/shop?max_price=499"
-            className="group relative overflow-hidden bg-gradient-to-br from-sky-900 to-slate-900 p-8 rounded-2xl text-white shadow-md hover:shadow-xl transition"
+            className="group relative overflow-hidden bg-midnight border border-ocean/40 p-8 rounded-2xl text-white shadow-md hover:shadow-2xl hover:border-ocean transition duration-300"
           >
             <div className="space-y-2">
-              <span className="text-xs uppercase font-extrabold tracking-wider text-sky-400">Everyday Basics</span>
-              <h3 className="text-2xl font-black">Under ₹499</h3>
-              <p className="text-xs text-slate-300">Crew neck t-shirts, solid pocket tees & lounge wear.</p>
+              <span className="badge-ocean-pill">Everyday Basics</span>
+              <h3 className="text-2xl font-black text-white mt-2">Under ₹499</h3>
+              <p className="text-xs text-muted-slate">Crew neck t-shirts, solid pocket tees & lounge wear.</p>
             </div>
-            <div className="mt-6 flex items-center text-xs font-bold text-sky-300 group-hover:translate-x-1 transition">
+            <div className="mt-6 flex items-center text-xs font-bold text-electric group-hover:translate-x-1 transition">
               Explore ₹299–₹499 <ArrowRight className="w-4 h-4 ml-1" />
             </div>
           </Link>
 
           <Link
             to="/shop?min_price=500&max_price=999"
-            className="group relative overflow-hidden bg-gradient-to-br from-indigo-900 to-slate-900 p-8 rounded-2xl text-white shadow-md hover:shadow-xl transition"
+            className="group relative overflow-hidden bg-midnight border border-terracotta/40 p-8 rounded-2xl text-white shadow-md hover:shadow-2xl hover:border-terracotta transition duration-300"
           >
             <div className="space-y-2">
-              <span className="text-xs uppercase font-extrabold tracking-wider text-indigo-400">Smart Casuals</span>
-              <h3 className="text-2xl font-black">₹500 – ₹999</h3>
-              <p className="text-xs text-slate-300">Mandarin collar shirts, Oxford weaves & chinos.</p>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/20 text-terracotta border border-terracotta/30 text-xs font-bold uppercase tracking-wider">
+                Smart Casuals
+              </span>
+              <h3 className="text-2xl font-black text-white mt-2">₹500 – ₹999</h3>
+              <p className="text-xs text-muted-slate">Mandarin collar shirts, Oxford weaves & chinos.</p>
             </div>
-            <div className="mt-6 flex items-center text-xs font-bold text-indigo-300 group-hover:translate-x-1 transition">
+            <div className="mt-6 flex items-center text-xs font-bold text-terracotta group-hover:translate-x-1 transition">
               Explore ₹500–₹999 <ArrowRight className="w-4 h-4 ml-1" />
             </div>
           </Link>
 
           <Link
             to="/shop?min_price=1000&max_price=1499"
-            className="group relative overflow-hidden bg-gradient-to-br from-slate-800 to-zinc-950 p-8 rounded-2xl text-white shadow-md hover:shadow-xl transition"
+            className="group relative overflow-hidden bg-midnight border border-khaki/40 p-8 rounded-2xl text-white shadow-md hover:shadow-2xl hover:border-khaki transition duration-300"
           >
             <div className="space-y-2">
-              <span className="text-xs uppercase font-extrabold tracking-wider text-amber-400">Heavyweight & Denim</span>
-              <h3 className="text-2xl font-black">₹1,000 – ₹1,499</h3>
-              <p className="text-xs text-slate-300">Brushed fleece hoodies & washed stretch denim.</p>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-khaki/20 text-[#D4AF7A] border border-khaki/30 text-xs font-bold uppercase tracking-wider">
+                Heavyweight & Denim
+              </span>
+              <h3 className="text-2xl font-black text-white mt-2">₹1,000 – ₹1,499</h3>
+              <p className="text-xs text-muted-slate">Brushed fleece hoodies & washed stretch denim.</p>
             </div>
-            <div className="mt-6 flex items-center text-xs font-bold text-amber-300 group-hover:translate-x-1 transition">
+            <div className="mt-6 flex items-center text-xs font-bold text-champagne group-hover:translate-x-1 transition">
               Explore Premium Range <ArrowRight className="w-4 h-4 ml-1" />
             </div>
           </Link>

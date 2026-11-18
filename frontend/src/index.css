@@ -8,6 +8,41 @@
   }
 }
 
+@layer components {
+  /* Midnight Luxury Theme Utility Classes */
+  .theme-midnight {
+    @apply bg-midnight text-white;
+  }
+  
+  .headline-primary {
+    @apply text-white font-black tracking-tight;
+  }
+
+  .text-body-muted {
+    @apply text-[#94A3B8];
+  }
+
+  .accent-serif {
+    @apply font-serif text-[#D4AF7A] italic;
+  }
+
+  .badge-ocean-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#133B5C] text-[#3898EC] border border-[#1d4e77] text-xs font-bold uppercase tracking-wider shadow-sm;
+  }
+
+  .btn-primary-white {
+    @apply inline-flex items-center justify-center px-6 py-3.5 bg-white text-[#121B2E] font-extrabold text-sm rounded-xl hover:bg-[#D4AF7A] hover:text-[#121B2E] transition duration-300 shadow-lg shadow-black/25 active:scale-95;
+  }
+
+  .btn-terracotta {
+    @apply inline-flex items-center justify-center px-6 py-3.5 bg-[#A65A3E] hover:bg-[#904d33] text-white font-bold text-sm rounded-xl transition shadow-md active:scale-95;
+  }
+
+  .badge-khaki {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#6E6D59]/20 text-[#6E6D59] border border-[#6E6D59]/30 text-[11px] font-semibold;
+  }
+}
+
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
