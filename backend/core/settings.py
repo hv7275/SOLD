@@ -90,10 +90,12 @@ if DATABASE_URL:
     DATABASES = {
         'default': dj_database_url.config(
             default=DATABASE_URL,
-            conn_max_age=600,
+            conn_max_age=0,  # Close connections immediately to prevent pool exhaustion on serverless/free tiers
             conn_health_checks=True
         )
     }
+    # Disable persistent connections if using transaction pooler
+    DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
 elif 'postgres' in DB_ENGINE or os.getenv('DB_NAME') and os.getenv('DB_USER'):
     # 2. Discrete PostgreSQL credentials from .env
     DATABASES = {
