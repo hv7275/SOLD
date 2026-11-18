@@ -1,9 +1,11 @@
 import django_filters
 from django.db.models import Q
 from rest_framework import generics, permissions, status
+from rest_framework.views import APIView
 from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from rest_framework.response import Response
 from .models import Category, Product, Review
+from .recommendations import get_similar_products_ml, get_personalized_recommendations_ml
 from .serializers import (
     CategorySerializer,
     ProductListSerializer,
@@ -66,3 +68,43 @@ class ReviewCreateView(generics.CreateAPIView):
         serializer.is_valid(raise_exception=True)
         serializer.save(user=request.user, product=product, is_verified_purchase=True)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+class MLPersonalizedRecommendationsView(APIView):
+    """
+    Returns personalized product recommendations for the user powered by
+    TF-IDF Vector Space matching and user interaction history.
+    """
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request, *args, **kwargs):
+        user = request.user if request.user.is_authenticated else None
+        top_n = int(request.query_params.get('limit', 8))
+        recommendations = get_personalized_recommendations_ml(user=user, top_n=top_n)
+        serializer = ProductListSerializer(recommendations, many=True, context={'request': request})
+        return Response({
+            'algorithm': 'TF-IDF Vector Space & Cosine Similarity',
+            'personalized': user is not None,
+            'recommendations': serializer.data
+        })
+
+class MLSimilarProductsView(APIView):
+    """
+    Returns AI/ML similar products based on multi-feature text vectors
+    (category, style, color, price tier, and description).
+    """
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request, slug, *args, **kwargs):
+        try:
+            product = Product.objects.get(slug=slug, is_active=True)
+        except Product.DoesNotExist:
+            return Response({'error': 'Product not found'}, status=status.HTTP_404_NOT_FOUND)
+
+        top_n = int(request.query_params.get('limit', 4))
+        similar_products = get_similar_products_ml(product.id, top_n=top_n)
+        serializer = ProductListSerializer(similar_products, many=True, context={'request': request})
+        return Response({
+            'source_product': product.title,
+            'algorithm': 'Content-Based Cosine Similarity on TF-IDF',
+            'recommendations': serializer.data
+        })

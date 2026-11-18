@@ -47,6 +47,14 @@ export const productService = {
       headers: isFormData ? { 'Content-Type': 'multipart/form-data' } : {}
     });
     return res.data;
+  },
+  getPersonalizedRecommendations: async (limit = 8) => {
+    const res = await api.get('/products/recommendations/', { params: { limit } });
+    return res.data;
+  },
+  getSimilarProducts: async (slug, limit = 4) => {
+    const res = await api.get(`/products/${slug}/similar/`, { params: { limit } });
+    return res.data;
   }
 };
 

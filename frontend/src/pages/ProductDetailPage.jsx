@@ -1,11 +1,12 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Star, ShieldCheck, Truck, RefreshCw, Check, AlertCircle, ShoppingBag, Ruler, Camera, X } from 'lucide-react';
+import { Star, ShieldCheck, Truck, RefreshCw, Check, AlertCircle, ShoppingBag, Ruler, Camera, X, Sparkles, Cpu } from 'lucide-react';
 import { productService } from '../services';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { formatINR } from '../utils/currency';
 import { API_BASE_URL } from '../services/api';
+import { ProductCard } from '../components/ProductCard';
 
 export const ProductDetailPage = () => {
   const { slug } = useParams();
@@ -30,6 +31,9 @@ export const ProductDetailPage = () => {
   const [reviewMessage, setReviewMessage] = useState('');
   const fileInputRef = useRef(null);
 
+  // ML Similar Products state
+  const [similarProducts, setSimilarProducts] = useState([]);
+
   useEffect(() => {
     setLoading(true);
     productService.getProductDetail(slug)
@@ -48,6 +52,13 @@ export const ProductDetailPage = () => {
       })
       .catch((err) => console.error(err))
       .finally(() => setLoading(false));
+
+    // Fetch ML similar recommendations
+    productService.getSimilarProducts(slug, 4)
+      .then((res) => {
+        setSimilarProducts(res.recommendations || []);
+      })
+      .catch((err) => console.error("Failed fetching similar products:", err));
   }, [slug]);
 
   // Handle variant picking
@@ -540,6 +551,28 @@ export const ProductDetailPage = () => {
           )}
         </div>
       </section>
+
+      {/* Machine Learning Similar Styles Section */}
+      {similarProducts.length > 0 && (
+        <section className="border-t border-slate-200 pt-12 space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold tracking-wide uppercase mb-1">
+                <Cpu className="w-3 h-3" />
+                AI Content-Based Match
+              </div>
+              <h2 className="text-xl font-bold text-slate-900">Similar Styles You Might Love</h2>
+              <p className="text-xs text-slate-500">Matched by category, color harmony, fabric, and price bracket (₹299–₹1,499)</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+            {similarProducts.map((p) => (
+              <ProductCard key={`sim-${p.id}`} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
 
     </div>
   );

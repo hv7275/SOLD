@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, Truck, RefreshCw, Sparkles } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Truck, RefreshCw, Sparkles, Cpu } from 'lucide-react';
 import { siteService, productService } from '../services';
 import { ProductCard } from '../components/ProductCard';
 import { API_BASE_URL } from '../services/api';
@@ -8,15 +8,18 @@ import { API_BASE_URL } from '../services/api';
 export const HomePage = () => {
   const [config, setConfig] = useState(null);
   const [featuredProducts, setFeaturedProducts] = useState([]);
+  const [mlRecommendations, setMlRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     Promise.all([
       siteService.getConfig(),
-      productService.getProducts({ is_featured: true })
-    ]).then(([confData, prodData]) => {
+      productService.getProducts({ is_featured: true }),
+      productService.getPersonalizedRecommendations(4)
+    ]).then(([confData, prodData, mlData]) => {
       setConfig(confData);
       setFeaturedProducts(prodData.results || prodData || []);
+      setMlRecommendations(mlData?.recommendations || []);
     }).catch(err => {
       console.error("Failed loading home data:", err);
     }).finally(() => setLoading(false));
@@ -182,6 +185,33 @@ export const HomePage = () => {
           </div>
         )}
       </section>
+
+      {/* AI / Machine Learning Personalized Recommendations */}
+      {mlRecommendations.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-r from-sky-50 via-indigo-50/40 to-slate-50 border border-sky-100 rounded-3xl p-6 sm:p-8">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-600/10 text-sky-700 text-[11px] font-bold tracking-wide uppercase mb-1">
+                  <Cpu className="w-3.5 h-3.5" />
+                  AI Curated Fits
+                </div>
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Recommended For You</h2>
+                <p className="text-xs text-slate-500">Personalized matching based on your style choices, fabric preferences & budget</p>
+              </div>
+              <Link to="/shop" className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+                Explore More Fits <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+              {mlRecommendations.map((product) => (
+                <ProductCard key={`ml-${product.id}`} product={product} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
     </div>
   );
