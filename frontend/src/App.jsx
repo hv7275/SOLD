@@ -13,6 +13,7 @@ import { OrderTrackingPage } from './pages/OrderTrackingPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AuthPages } from './pages/AuthPages';
 import { StaffDeliveryPortal } from './pages/StaffDeliveryPortal';
+import { AdminFinancialDashboard } from './pages/AdminFinancialDashboard';
 
 export function App() {
   return (
@@ -32,6 +33,7 @@ export function App() {
                 <Route path="/order-success" element={<OrderSuccessPage />} />
                 <Route path="/track" element={<OrderTrackingPage />} />
                 <Route path="/delivery-portal" element={<StaffDeliveryPortal />} />
+                <Route path="/admin-financials" element={<AdminFinancialDashboard />} />
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route path="/login" element={<AuthPages mode="login" />} />
                 <Route path="/register" element={<AuthPages mode="register" />} />

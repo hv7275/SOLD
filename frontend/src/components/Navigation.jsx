@@ -123,6 +123,15 @@ export const Navbar = () => {
                             🚚 Delivery & Staff Hub
                           </Link>
                         )}
+                        {(user?.is_staff || user?.role === 'ADMIN' || user?.is_superuser) && (
+                          <Link 
+                            to="/admin-financials" 
+                            onClick={() => setUserMenuOpen(false)}
+                            className="block px-4 py-2 text-xs text-emerald-700 hover:bg-emerald-50 font-bold"
+                          >
+                            📊 Financial & Cost Charts
+                          </Link>
+                        )}
                         {(user?.is_staff || user?.is_superuser) && (
                           <a 
                             href="http://localhost:8000/admin/" 

@@ -105,5 +105,13 @@ export const siteService = {
   getConfig: async () => {
     const res = await api.get('/site/config/');
     return res.data;
+  },
+  getFinancialAnalytics: async () => {
+    const res = await api.get('/site/analytics/financials/');
+    return res.data;
+  },
+  saveFinancialRecord: async (data) => {
+    const res = await api.post('/site/analytics/financials/', data);
+    return res.data;
   }
 };
