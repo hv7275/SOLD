@@ -86,19 +86,19 @@ export const AuthPages = ({ mode = 'login' }) => {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-16">
-      <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-6">
+    <div className="max-w-md mx-auto px-4 py-12 sm:py-16">
+      <div className="bg-midnight-surface border border-ocean/50 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 text-white">
         <div className="text-center space-y-2">
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-2xl font-black text-white tracking-tight">
             {isLogin ? 'Welcome Back' : 'Create Your Account'}
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted-slate">
             {isLogin ? 'Sign in to access order history & saved addresses' : 'Join Soldout for personalized deals & fast checkout'}
           </p>
         </div>
 
         {error && (
-          <div className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs font-semibold">
+          <div className="p-3 bg-rose-950/60 border border-rose-500/50 text-rose-200 rounded-xl text-xs font-semibold">
             {error}
           </div>
         )}
@@ -108,7 +108,7 @@ export const AuthPages = ({ mode = 'login' }) => {
           type="button"
           onClick={handleGoogleSignIn}
           disabled={googleSubmitting || submitting}
-          className="w-full py-3 px-4 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl transition shadow-sm flex items-center justify-center gap-2.5"
+          className="w-full py-3 px-4 bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs rounded-xl transition shadow-md flex items-center justify-center gap-2.5 active:scale-95"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
@@ -132,35 +132,35 @@ export const AuthPages = ({ mode = 'login' }) => {
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="flex-1 h-px bg-slate-200" />
-          <span className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Or with email</span>
-          <div className="flex-1 h-px bg-slate-200" />
+          <div className="flex-1 h-px bg-ocean/40" />
+          <span className="text-[11px] uppercase tracking-wider text-muted-slate font-semibold">Or with email</span>
+          <div className="flex-1 h-px bg-ocean/40" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           {!isLogin && (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-slate-700 font-semibold mb-1">First Name</label>
+                <label className="block text-slate-200 font-semibold mb-1">First Name</label>
                 <input
                   type="text"
                   name="firstName"
                   required
                   value={formData.firstName}
                   onChange={handleChange}
-                  className="w-full p-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-midnight border border-ocean/60 text-white placeholder-slate-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-champagne"
                   placeholder="Rahul"
                 />
               </div>
               <div>
-                <label className="block text-slate-700 font-semibold mb-1">Last Name</label>
+                <label className="block text-slate-200 font-semibold mb-1">Last Name</label>
                 <input
                   type="text"
                   name="lastName"
                   required
                   value={formData.lastName}
                   onChange={handleChange}
-                  className="w-full p-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sky-500"
+                  className="w-full p-2.5 bg-midnight border border-ocean/60 text-white placeholder-slate-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-champagne"
                   placeholder="Sharma"
                 />
               </div>
@@ -168,27 +168,27 @@ export const AuthPages = ({ mode = 'login' }) => {
           )}
 
           <div>
-            <label className="block text-slate-700 font-semibold mb-1">Email Address</label>
+            <label className="block text-slate-200 font-semibold mb-1">Email Address</label>
             <input
               type="email"
               name="email"
               required
               value={formData.email}
               onChange={handleChange}
-              className="w-full p-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sky-500"
+              className="w-full p-2.5 bg-midnight border border-ocean/60 text-white placeholder-slate-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-champagne"
               placeholder="customer@example.com"
             />
           </div>
 
           {!isLogin && (
             <div>
-              <label className="block text-slate-700 font-semibold mb-1">Phone Number (Optional)</label>
+              <label className="block text-slate-200 font-semibold mb-1">Phone Number (Optional)</label>
               <input
                 type="tel"
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full p-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sky-500"
+                className="w-full p-2.5 bg-midnight border border-ocean/60 text-white placeholder-slate-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-champagne"
                 placeholder="+91 98765 43210"
               />
             </div>
@@ -196,11 +196,11 @@ export const AuthPages = ({ mode = 'login' }) => {
 
           <div>
             <div className="flex justify-between items-center mb-1">
-              <label className="block text-slate-700 font-semibold">Password</label>
+              <label className="block text-slate-200 font-semibold">Password</label>
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-[11px] font-semibold text-slate-500 hover:text-sky-600 flex items-center gap-1 transition select-none"
+                className="text-[11px] font-semibold text-champagne hover:text-white flex items-center gap-1 transition select-none"
               >
                 {showPassword ? (
                   <>
@@ -220,13 +220,13 @@ export const AuthPages = ({ mode = 'login' }) => {
                 required
                 value={formData.password}
                 onChange={handleChange}
-                className="w-full p-2.5 pr-10 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sky-500"
+                className="w-full p-2.5 pr-10 bg-midnight border border-ocean/60 text-white placeholder-slate-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-champagne"
                 placeholder="••••••••"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-champagne"
                 tabIndex={-1}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -237,24 +237,24 @@ export const AuthPages = ({ mode = 'login' }) => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 bg-slate-900 hover:bg-sky-600 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-md"
+            className="btn-primary-white w-full py-3.5"
           >
             {submitting ? 'Please wait...' : isLogin ? 'Sign In' : 'Register Account'}
           </button>
         </form>
 
-        <div className="text-center pt-2 text-xs text-slate-500">
+        <div className="text-center pt-2 text-xs text-muted-slate">
           {isLogin ? (
             <span>
               Don't have an account yet?{' '}
-              <Link to="/register" className="font-bold text-sky-600 hover:underline">
+              <Link to="/register" className="font-bold text-champagne hover:underline">
                 Create one
               </Link>
             </span>
           ) : (
             <span>
               Already have an account?{' '}
-              <Link to="/login" className="font-bold text-sky-600 hover:underline">
+              <Link to="/login" className="font-bold text-champagne hover:underline">
                 Sign in
               </Link>
             </span>
@@ -262,10 +262,10 @@ export const AuthPages = ({ mode = 'login' }) => {
         </div>
 
         {/* Demo credentials tip */}
-        <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 text-[11px] text-slate-500 space-y-1">
-          <p className="font-bold text-slate-700">Demo Customer Login:</p>
-          <p>Email: <code className="bg-slate-200 px-1 py-0.5 rounded text-slate-800">customer@example.com</code></p>
-          <p>Password: <code className="bg-slate-200 px-1 py-0.5 rounded text-slate-800">CustomerPassword@2026</code></p>
+        <div className="p-3 bg-midnight rounded-xl border border-ocean/40 text-[11px] text-muted-slate space-y-1">
+          <p className="font-bold text-slate-200">Demo Customer Login:</p>
+          <p>Email: <code className="bg-ocean/30 px-1 py-0.5 rounded text-champagne">customer@example.com</code></p>
+          <p>Password: <code className="bg-ocean/30 px-1 py-0.5 rounded text-champagne">CustomerPassword@2026</code></p>
         </div>
       </div>
     </div>
