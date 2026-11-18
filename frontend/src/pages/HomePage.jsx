@@ -28,14 +28,16 @@ export const HomePage = () => {
   const heroBanner = config?.banners?.[0];
   const heroImg = heroBanner?.image?.startsWith('http')
     ? heroBanner.image
-    : `${API_BASE_URL}${heroBanner?.image || ''}`;
+    : heroBanner?.image 
+      ? `${API_BASE_URL}${heroBanner.image}`
+      : '/logo-round.png';
 
   return (
     <div className="space-y-16 pb-16">
       
       {/* Hero Banner Section */}
-      <section className="relative overflow-hidden bg-slate-900 text-white rounded-3xl mx-4 sm:mx-8 mt-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center min-h-[480px]">
+      <section className="relative overflow-hidden bg-slate-900 text-white rounded-3xl mx-4 sm:mx-8 mt-6 shadow-xl">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center min-h-[460px]">
           <div className="p-8 sm:p-12 lg:p-16 space-y-6 z-10">
             <span className="inline-flex items-center gap-2 bg-sky-500/20 text-sky-400 border border-sky-400/30 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
@@ -61,16 +63,19 @@ export const HomePage = () => {
             </div>
           </div>
 
-          {/* Hero Banner Image */}
-          <div className="relative h-full min-h-[300px] lg:min-h-[480px] w-full bg-slate-800 flex items-center justify-center overflow-hidden">
-            <img
-              src={heroImg}
-              alt="Hero Banner"
-              className="w-full h-full object-cover"
-              onError={(e) => {
-                e.target.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%230f172a'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-size='24'>TrendFit Everyday Collection</text></svg>";
-              }}
-            />
+          {/* Hero Banner Visual Emblem */}
+          <div className="relative h-full min-h-[280px] lg:min-h-[460px] w-full flex items-center justify-center p-8 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/40">
+            <div className="relative flex items-center justify-center group">
+              <div className="absolute inset-0 bg-sky-500/10 rounded-full blur-2xl group-hover:bg-amber-500/10 transition duration-700" />
+              <img
+                src={heroImg}
+                alt="SOLDOUT Everyday Quality Clothing"
+                className="w-64 h-64 sm:w-80 sm:h-80 object-contain drop-shadow-2xl transition duration-500 hover:scale-105"
+                onError={(e) => {
+                  e.target.src = '/logo-round.png';
+                }}
+              />
+            </div>
           </div>
         </div>
       </section>
