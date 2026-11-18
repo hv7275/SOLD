@@ -21,7 +21,7 @@ export function App() {
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
-          <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+          <div className="min-h-screen flex flex-col bg-midnight text-white selection:bg-champagne selection:text-midnight">
             <Navbar />
             <CartDrawer />
             

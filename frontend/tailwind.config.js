@@ -8,11 +8,17 @@ export default {
     extend: {
       colors: {
         midnight: {
-          DEFAULT: '#121B2E', // Dark midnight navy background
+          DEFAULT: '#121B2E', // Dark midnight navy primary background
+          surface: '#1A263E', // Slightly lighter slate navy card surface
           50: '#1e293b',
           100: '#17223b',
           900: '#121B2E',
           950: '#0c1322',
+        },
+        linen: {
+          DEFAULT: '#F7F5F0', // Soft off-white / linen background
+          50: '#FAF9F6',
+          100: '#F0ECE1',
         },
         champagne: {
           DEFAULT: '#D4AF7A', // Champagne gold luxury accent

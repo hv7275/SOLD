@@ -21,10 +21,10 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <header className="sticky top-0 z-40 bg-midnight/95 backdrop-blur-md border-b border-ocean/40 text-white">
       {/* Top Announcement Bar */}
-      <div className="bg-slate-900 text-slate-100 text-xs py-2 px-4 text-center font-medium">
-        ⚡ FLAT ₹100 OFF on orders above ₹999 with code <span className="text-amber-300 font-bold">FIRST100</span> | Free shipping over ₹799
+      <div className="bg-[#0b121e] text-slate-300 text-xs py-2 px-4 text-center font-medium border-b border-ocean/20">
+        ⚡ FLAT ₹100 OFF on orders above ₹999 with code <span className="text-champagne font-bold">FIRST100</span> | Free shipping over ₹799
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,29 +34,29 @@ export const Navbar = () => {
           <Link to="/" className="flex items-center gap-2.5 flex-shrink-0 group">
             <img
               src="/logo-round.png"
-              alt="SOLDOUT - The Ultimate E-Commerce"
-              className="w-10 h-10 object-contain drop-shadow-sm group-hover:scale-105 transition"
+              alt="SOLDOUT - Men's Apparel"
+              className="w-10 h-10 object-contain drop-shadow-md group-hover:scale-105 transition"
             />
             <div className="flex flex-col">
-              <span className="text-xl font-black tracking-wider text-slate-900 leading-none">
-                SOLD<span className="text-amber-600">OUT</span>
+              <span className="text-xl font-black tracking-widest text-white leading-none font-sans">
+                SOLD<span className="text-champagne">OUT</span>
               </span>
-              <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold">
+              <span className="text-[9px] uppercase tracking-widest text-champagne/80 font-bold font-serif italic">
                 Exclusively Yours
               </span>
             </div>
-            <span className="hidden sm:inline-block ml-1 text-[10px] uppercase font-bold bg-amber-50 text-amber-900 border border-amber-200 px-2 py-0.5 rounded-full">
+            <span className="hidden sm:inline-block ml-1 text-[10px] uppercase font-bold bg-ocean/40 text-electric border border-ocean px-2 py-0.5 rounded-full">
               ₹299–₹1,499
             </span>
           </Link>
 
           {/* Nav Links (Desktop) */}
-          <nav className="hidden md:flex items-center space-x-6 text-sm font-semibold text-slate-700">
-            <Link to="/shop" className="hover:text-sky-600 transition">All Clothing</Link>
-            <Link to="/shop?category=t-shirts" className="hover:text-sky-600 transition">T-Shirts</Link>
-            <Link to="/shop?category=shirts" className="hover:text-sky-600 transition">Shirts</Link>
-            <Link to="/shop?category=hoodies" className="hover:text-sky-600 transition">Hoodies</Link>
-            <Link to="/shop?category=trousers" className="hover:text-sky-600 transition">Chinos & Bottoms</Link>
+          <nav className="hidden md:flex items-center space-x-6 text-sm font-semibold text-slate-300">
+            <Link to="/shop" className="hover:text-champagne transition">All Clothing</Link>
+            <Link to="/shop?category=t-shirts" className="hover:text-champagne transition">T-Shirts</Link>
+            <Link to="/shop?category=shirts" className="hover:text-champagne transition">Linen Shirts</Link>
+            <Link to="/shop?category=hoodies" className="hover:text-champagne transition">Hoodies</Link>
+            <Link to="/shop?category=trousers" className="hover:text-champagne transition">Chinos & Bottoms</Link>
           </nav>
 
           {/* Search Bar */}
@@ -66,7 +66,7 @@ export const Navbar = () => {
               placeholder="Search t-shirts, shirts..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-xs bg-slate-100 border border-slate-200 rounded-full pl-9 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
+              className="w-full text-xs bg-midnight-surface text-white placeholder-slate-400 border border-ocean/40 rounded-full pl-9 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-champagne focus:border-transparent transition"
             />
             <Search className="w-4 h-4 text-slate-400 absolute left-3" />
           </form>
@@ -82,35 +82,35 @@ export const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center gap-1.5 py-2 text-sm font-bold text-slate-800 hover:text-rose-600 transition focus:outline-none"
+                  className="flex items-center gap-1.5 py-2 text-sm font-bold text-white hover:text-champagne transition focus:outline-none"
                 >
-                  <User className="w-5 h-5 text-sky-600" />
-                  <span className="hidden sm:inline">{user?.first_name || 'My Account'}</span>
+                  <User className="w-5 h-5 text-champagne" />
+                  <span className="hidden sm:inline text-xs">{user?.first_name || 'My Account'}</span>
                 </button>
 
-                {/* Dropdown Menu with hover bridge and click persistence */}
+                {/* Dropdown Menu */}
                 {userMenuOpen && (
                   <div 
                     className="absolute right-0 top-full pt-1 w-52 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                   >
-                    <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xl py-2 divide-y divide-slate-100">
+                    <div className="bg-midnight-surface border border-ocean/50 rounded-2xl shadow-2xl py-2 divide-y divide-ocean/30 text-white">
                       <div className="px-4 py-2">
-                        <p className="text-xs font-bold text-slate-900 truncate">{user?.first_name} {user?.last_name}</p>
-                        <p className="text-[11px] text-slate-400 truncate">{user?.email}</p>
+                        <p className="text-xs font-bold text-white truncate">{user?.first_name} {user?.last_name}</p>
+                        <p className="text-[11px] text-muted-slate truncate">{user?.email}</p>
                       </div>
 
                       <div className="py-1">
                         <Link 
                           to="/profile" 
                           onClick={() => setUserMenuOpen(false)}
-                          className="block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600 transition"
+                          className="block px-4 py-2 text-xs font-medium text-slate-300 hover:bg-ocean/30 hover:text-champagne transition"
                         >
                           Profile & Addresses
                         </Link>
                         <Link 
                           to="/profile#orders" 
                           onClick={() => setUserMenuOpen(false)}
-                          className="block px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-sky-600 transition"
+                          className="block px-4 py-2 text-xs font-medium text-slate-300 hover:bg-ocean/30 hover:text-champagne transition"
                         >
                           My Orders
                         </Link>
@@ -118,7 +118,7 @@ export const Navbar = () => {
                           <Link 
                             to="/delivery-portal" 
                             onClick={() => setUserMenuOpen(false)}
-                            className="block px-4 py-2 text-xs text-sky-700 hover:bg-sky-50 font-bold"
+                            className="block px-4 py-2 text-xs text-electric hover:bg-ocean/40 font-bold"
                           >
                             🚚 Delivery & Staff Hub
                           </Link>
@@ -127,7 +127,7 @@ export const Navbar = () => {
                           <Link 
                             to="/admin-financials" 
                             onClick={() => setUserMenuOpen(false)}
-                            className="block px-4 py-2 text-xs text-emerald-700 hover:bg-emerald-50 font-bold"
+                            className="block px-4 py-2 text-xs text-champagne hover:bg-ocean/40 font-bold"
                           >
                             📊 Financial & Cost Charts
                           </Link>
@@ -137,7 +137,7 @@ export const Navbar = () => {
                             href="http://localhost:8000/admin/" 
                             target="_blank" 
                             rel="noreferrer" 
-                            className="block px-4 py-2 text-xs text-amber-700 hover:bg-amber-50 font-semibold"
+                            className="block px-4 py-2 text-xs text-amber-400 hover:bg-ocean/40 font-semibold"
                           >
                             Store Admin Portal ↗
                           </a>
@@ -147,7 +147,7 @@ export const Navbar = () => {
                       <div className="pt-1">
                         <button 
                           onClick={() => { setUserMenuOpen(false); logout(); }} 
-                          className="w-full text-left px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition"
+                          className="w-full text-left px-4 py-2 text-xs font-semibold text-rose-400 hover:bg-rose-950/40 transition"
                         >
                           Sign Out
                         </button>
@@ -157,7 +157,7 @@ export const Navbar = () => {
                 )}
               </div>
             ) : (
-              <Link to="/login" className="text-xs font-semibold text-slate-700 hover:text-sky-600">
+              <Link to="/login" className="text-xs font-bold text-white hover:text-champagne transition">
                 Sign In
               </Link>
             )}
@@ -165,12 +165,12 @@ export const Navbar = () => {
             {/* Cart Trigger */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2 text-slate-700 hover:text-sky-600"
+              className="relative p-2 text-white hover:text-champagne transition"
               aria-label="View Cart"
             >
               <ShoppingBag className="w-6 h-6" />
               {totalItemCount > 0 && (
-                <span className="absolute top-0 right-0 bg-sky-600 text-white text-[11px] font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                <span className="absolute top-0 right-0 bg-champagne text-midnight text-[11px] font-black rounded-full w-5 h-5 flex items-center justify-center shadow-md">
                   {totalItemCount}
                 </span>
               )}
@@ -179,7 +179,7 @@ export const Navbar = () => {
             {/* Mobile menu trigger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-slate-700"
+              className="md:hidden p-2 text-white hover:text-champagne transition"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -188,23 +188,23 @@ export const Navbar = () => {
 
         {/* Mobile Navigation Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-slate-100 space-y-3">
+          <div className="md:hidden py-4 border-t border-ocean/30 space-y-3 bg-midnight">
             <form onSubmit={handleSearch} className="flex items-center relative mb-3">
               <input
                 type="text"
                 placeholder="Search products..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full text-sm bg-slate-100 rounded-lg pl-9 pr-4 py-2"
+                className="w-full text-sm bg-midnight-surface text-white placeholder-slate-400 rounded-xl pl-9 pr-4 py-2 border border-ocean/40 focus:outline-none focus:ring-2 focus:ring-champagne"
               />
               <Search className="w-4 h-4 text-slate-400 absolute left-3" />
             </form>
-            <Link to="/shop" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-slate-700 py-1">All Products</Link>
-            <Link to="/shop?category=t-shirts" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-slate-700 py-1">T-Shirts (Under ₹499)</Link>
-            <Link to="/shop?category=shirts" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-slate-700 py-1">Shirts</Link>
-            <Link to="/shop?category=hoodies" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-slate-700 py-1">Hoodies</Link>
-            <Link to="/shop?category=trousers" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-slate-700 py-1">Chinos & Trousers</Link>
-            <Link to="/track" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-sky-600 py-1">Track Order</Link>
+            <Link to="/shop" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-slate-200 py-1.5 hover:text-champagne">All Clothing</Link>
+            <Link to="/shop?category=t-shirts" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-slate-200 py-1.5 hover:text-champagne">T-Shirts (Under ₹499)</Link>
+            <Link to="/shop?category=shirts" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-slate-200 py-1.5 hover:text-champagne">Linen Shirts</Link>
+            <Link to="/shop?category=hoodies" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-slate-200 py-1.5 hover:text-champagne">Hoodies</Link>
+            <Link to="/shop?category=trousers" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-slate-200 py-1.5 hover:text-champagne">Chinos & Bottoms</Link>
+            <Link to="/track" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold text-electric py-1.5">Track Order</Link>
           </div>
         )}
       </div>
@@ -214,7 +214,7 @@ export const Navbar = () => {
 
 export const Footer = () => {
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
+    <footer className="bg-[#0b121e] text-slate-300 pt-14 pb-10 border-t border-ocean/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
           <div className="flex items-center gap-3 mb-3">
@@ -224,46 +224,56 @@ export const Footer = () => {
               className="w-10 h-10 object-contain drop-shadow"
             />
             <div>
-              <h3 className="text-xl font-black text-white tracking-tight leading-none">SOLD<span className="text-amber-500">OUT</span></h3>
-              <p className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mt-0.5">The Ultimate E-Commerce</p>
+              <h3 className="text-xl font-black text-white tracking-widest leading-none font-sans">
+                SOLD<span className="text-champagne">OUT</span>
+              </h3>
+              <p className="text-[9px] uppercase tracking-widest text-champagne/80 font-bold font-serif italic mt-0.5">
+                Exclusively Yours
+              </p>
             </div>
           </div>
-          <p className="mt-2 text-xs text-slate-400 leading-relaxed">
-            Honest, premium everyday apparel priced transparently between ₹299 and ₹1,499. No middlemen markup.
+          <p className="mt-2 text-xs text-muted-slate leading-relaxed">
+            Honest, premium everyday apparel priced transparently between ₹299 and ₹1,499. No middlemen markups.
           </p>
-          <div className="mt-4 text-xs text-slate-400">
+          <div className="mt-4 text-xs text-muted-slate">
             📍 Bengaluru, Karnataka, India<br />
             📧 support@soldout.in
           </div>
         </div>
+
         <div>
-          <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Shop Collections</h4>
+          <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-4">Shop Collections</h4>
           <ul className="space-y-2 text-xs">
-            <li><Link to="/shop?category=t-shirts" className="hover:text-white transition">Supima & Oversized Tees</Link></li>
-            <li><Link to="/shop?category=shirts" className="hover:text-white transition">Linen & Oxford Shirts</Link></li>
-            <li><Link to="/shop?category=hoodies" className="hover:text-white transition">Brushed Fleece Hoodies</Link></li>
-            <li><Link to="/shop?category=trousers" className="hover:text-white transition">4-Way Stretch Chinos</Link></li>
-            <li><Link to="/shop?category=jeans" className="hover:text-white transition">Washed Denim Jeans</Link></li>
+            <li><Link to="/shop?category=t-shirts" className="text-muted-slate hover:text-champagne transition">Supima & Oversized Tees</Link></li>
+            <li><Link to="/shop?category=shirts" className="text-muted-slate hover:text-champagne transition">Linen & Oxford Shirts</Link></li>
+            <li><Link to="/shop?category=hoodies" className="text-muted-slate hover:text-champagne transition">Brushed Fleece Hoodies</Link></li>
+            <li><Link to="/shop?category=trousers" className="text-muted-slate hover:text-champagne transition">4-Way Stretch Chinos</Link></li>
+            <li><Link to="/shop?category=jeans" className="text-muted-slate hover:text-champagne transition">Washed Denim Jeans</Link></li>
           </ul>
         </div>
+
         <div>
-          <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Customer Care</h4>
+          <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-4">Customer Care</h4>
           <ul className="space-y-2 text-xs">
-            <li><Link to="/track" className="hover:text-white transition">Track Your Order</Link></li>
-            <li><Link to="/profile" className="hover:text-white transition">My Account & History</Link></li>
+            <li><Link to="/track" className="text-muted-slate hover:text-champagne transition">Track Your Order</Link></li>
+            <li><Link to="/profile" className="text-muted-slate hover:text-champagne transition">My Account & History</Link></li>
+            <li><Link to="/delivery-portal" className="text-muted-slate hover:text-electric transition">Delivery Portal</Link></li>
           </ul>
         </div>
+
         <div>
-          <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">Value Guarantee</h4>
-          <div className="bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 text-xs space-y-2">
+          <h4 className="text-xs font-bold text-white uppercase tracking-widest mb-4">Value Guarantee</h4>
+          <div className="bg-midnight-surface p-4 rounded-2xl border border-ocean/40 text-xs space-y-2">
             <p className="font-semibold text-white">💰 100% Value Guarantee</p>
-            <p className="text-slate-400">Target price cap at ₹1,499 with cotton & linen textiles tested for 50+ wash durability.</p>
-            <p className="text-emerald-400 font-medium">⚡ Free Shipping on orders over ₹799</p>
+            <p className="text-muted-slate">Target price cap at ₹1,499 with cotton & linen textiles tested for 50+ wash durability.</p>
+            <p className="text-champagne font-medium">⚡ Free Shipping on orders over ₹799</p>
           </div>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
-        © 2026 Soldout Apparel. All rights reserved.
+
+      <div className="max-w-7xl mx-auto px-4 mt-10 pt-6 border-t border-ocean/30 flex flex-col sm:flex-row items-center justify-between text-xs text-muted-slate gap-2">
+        <p>© 2026 Soldout Apparel. All rights reserved.</p>
+        <p className="text-[11px] font-serif italic text-champagne">Premium Essentials, Honest Pricing.</p>
       </div>
     </footer>
   );

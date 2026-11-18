@@ -17,11 +17,14 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'soldout-secure-django-key-2026')
 DEBUG = os.getenv('DEBUG', 'True').lower() in ('true', '1', 'yes')
 
 # Allow hosts from env (e.g. ALLOWED_HOSTS=.onrender.com,localhost,127.0.0.1)
+# Allow hosts from env (e.g. ALLOWED_HOSTS=.onrender.com,localhost,127.0.0.1,192.168.1.6)
 allowed_hosts_env = os.getenv('ALLOWED_HOSTS', '*')
+
 if allowed_hosts_env == '*':
     ALLOWED_HOSTS = ['*']
 else:
-    ALLOWED_HOSTS = [h.strip() for h in allowed_hosts_env.split(',') if h.strip()]
+    # Splits the environment string by commas to create a valid Python list
+    ALLOWED_HOSTS = [host.strip() for host in allowed_hosts_env.split(',')]
 
 INSTALLED_APPS = [
     # Custom Admin enhancements

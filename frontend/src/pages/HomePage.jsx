@@ -33,10 +33,10 @@ export const HomePage = () => {
       : '/logo-round.png';
 
   return (
-    <div className="space-y-16 pb-16">
+    <div className="space-y-16 pb-16 overflow-x-hidden">
       
       {/* Hero Banner Section */}
-      <section className="relative overflow-hidden bg-midnight text-white rounded-3xl mx-4 sm:mx-8 mt-6 shadow-2xl border border-midnight-50">
+      <section className="relative overflow-hidden bg-midnight text-white rounded-3xl mx-4 sm:mx-8 mt-6 shadow-2xl border border-ocean/50">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center min-h-[480px]">
           <div className="p-8 sm:p-12 lg:p-16 space-y-6 z-10">
             {/* Deep Ocean Blue Pill Badge with Bright Blue Text */}
@@ -46,7 +46,7 @@ export const HomePage = () => {
             </span>
             
             {/* Pure White Headline with Champagne Gold Luxury Accent */}
-            <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
               {heroBanner?.title ? (
                 heroBanner.title
               ) : (
@@ -97,31 +97,31 @@ export const HomePage = () => {
       {/* Value Proposition Highlights */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="flex items-center gap-4 p-5 bg-white border border-slate-200/80 rounded-2xl shadow-sm">
-            <div className="p-3 bg-sky-50 text-sky-600 rounded-xl">
+          <div className="flex items-center gap-4 p-5 bg-midnight-surface border border-ocean/40 rounded-2xl shadow-sm">
+            <div className="p-3 bg-ocean/50 text-electric rounded-xl border border-ocean">
               <Truck className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Fast Indian Delivery</h3>
-              <p className="text-xs text-slate-600">Free delivery on all orders above ₹799</p>
+              <h3 className="text-sm font-bold text-white">Fast Indian Delivery</h3>
+              <p className="text-xs text-muted-slate">Free delivery on all orders above ₹799</p>
             </div>
           </div>
-          <div className="flex items-center gap-4 p-5 bg-white border border-slate-200/80 rounded-2xl shadow-sm">
-            <div className="p-3 bg-emerald-50 text-emerald-800 rounded-xl">
+          <div className="flex items-center gap-4 p-5 bg-midnight-surface border border-ocean/40 rounded-2xl shadow-sm">
+            <div className="p-3 bg-khaki/20 text-champagne rounded-xl border border-khaki/40">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Quality Verified</h3>
-              <p className="text-xs text-slate-600">Breathable cotton & durable fabrics</p>
+              <h3 className="text-sm font-bold text-white">Quality Verified</h3>
+              <p className="text-xs text-muted-slate">Breathable cotton & durable fabrics</p>
             </div>
           </div>
-          <div className="flex items-center gap-4 p-5 bg-white border border-slate-200/80 rounded-2xl shadow-sm">
-            <div className="p-3 bg-amber-50 text-amber-700 rounded-xl">
+          <div className="flex items-center gap-4 p-5 bg-midnight-surface border border-ocean/40 rounded-2xl shadow-sm">
+            <div className="p-3 bg-terracotta/20 text-terracotta rounded-xl border border-terracotta/30">
               <RefreshCw className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">7-Day Easy Returns</h3>
-              <p className="text-xs text-slate-600">Hassle-free doorstep pickup & exchange</p>
+              <h3 className="text-sm font-bold text-white">7-Day Easy Returns</h3>
+              <p className="text-xs text-muted-slate">Hassle-free doorstep pickup & exchange</p>
             </div>
           </div>
         </div>
@@ -130,13 +130,13 @@ export const HomePage = () => {
       {/* Target Price Brackets Quick Shop */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-xl mx-auto space-y-2 mb-8">
-          <h2 className="text-2xl font-black text-slate-900 tracking-tight">Shop by Target Price Range</h2>
-          <p className="text-xs text-slate-500">Pick honest prices crafted to fit your monthly budget.</p>
+          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Shop by Target Price Range</h2>
+          <p className="text-xs sm:text-sm text-muted-slate">Pick honest prices crafted to fit your monthly budget.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <Link
             to="/shop?max_price=499"
-            className="group relative overflow-hidden bg-midnight border border-ocean/40 p-8 rounded-2xl text-white shadow-md hover:shadow-2xl hover:border-ocean transition duration-300"
+            className="group relative overflow-hidden bg-midnight-surface border border-ocean/50 p-8 rounded-2xl text-white shadow-md hover:shadow-2xl hover:border-electric transition duration-300 flex flex-col justify-between"
           >
             <div className="space-y-2">
               <span className="badge-ocean-pill">Everyday Basics</span>
@@ -150,10 +150,10 @@ export const HomePage = () => {
 
           <Link
             to="/shop?min_price=500&max_price=999"
-            className="group relative overflow-hidden bg-midnight border border-terracotta/40 p-8 rounded-2xl text-white shadow-md hover:shadow-2xl hover:border-terracotta transition duration-300"
+            className="group relative overflow-hidden bg-midnight-surface border border-terracotta/40 p-8 rounded-2xl text-white shadow-md hover:shadow-2xl hover:border-terracotta transition duration-300 flex flex-col justify-between"
           >
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/20 text-terracotta border border-terracotta/30 text-xs font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/20 text-terracotta border border-terracotta/40 text-xs font-bold uppercase tracking-wider">
                 Smart Casuals
               </span>
               <h3 className="text-2xl font-black text-white mt-2">₹500 – ₹999</h3>
@@ -166,10 +166,10 @@ export const HomePage = () => {
 
           <Link
             to="/shop?min_price=1000&max_price=1499"
-            className="group relative overflow-hidden bg-midnight border border-khaki/40 p-8 rounded-2xl text-white shadow-md hover:shadow-2xl hover:border-khaki transition duration-300"
+            className="group relative overflow-hidden bg-midnight-surface border border-khaki/40 p-8 rounded-2xl text-white shadow-md hover:shadow-2xl hover:border-champagne transition duration-300 flex flex-col justify-between"
           >
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-khaki/20 text-[#D4AF7A] border border-khaki/30 text-xs font-bold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-khaki/20 text-champagne border border-khaki/40 text-xs font-bold uppercase tracking-wider">
                 Heavyweight & Denim
               </span>
               <h3 className="text-2xl font-black text-white mt-2">₹1,000 – ₹1,499</h3>
@@ -186,22 +186,22 @@ export const HomePage = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-sky-600">Handpicked Quality</span>
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Trending Essentials</h2>
+            <span className="text-xs font-extrabold uppercase tracking-widest text-champagne">Handpicked Quality</span>
+            <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Trending Menswear Essentials</h2>
           </div>
-          <Link to="/shop" className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+          <Link to="/shop" className="text-xs font-bold text-electric hover:text-champagne flex items-center gap-1 transition">
             View All Clothing <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="h-80 bg-slate-200 animate-pulse rounded-2xl" />
+              <div key={n} className="h-80 bg-midnight-surface animate-pulse rounded-2xl border border-ocean/30" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             {featuredProducts.slice(0, 8).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -212,22 +212,22 @@ export const HomePage = () => {
       {/* AI / Machine Learning Personalized Recommendations */}
       {mlRecommendations.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-sky-50 via-indigo-50/40 to-slate-50 border border-sky-100 rounded-3xl p-6 sm:p-8">
+          <div className="bg-gradient-to-r from-midnight via-midnight-surface to-ocean/30 border border-ocean/50 rounded-3xl p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-600/10 text-sky-700 text-[11px] font-bold tracking-wide uppercase mb-1">
+                <div className="badge-ocean-pill mb-2">
                   <Cpu className="w-3.5 h-3.5" />
                   AI Curated Fits
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Recommended For You</h2>
-                <p className="text-xs text-slate-500">Personalized matching based on your style choices, fabric preferences & budget</p>
+                <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">Recommended For You</h2>
+                <p className="text-xs text-muted-slate">Personalized matching based on your style choices, fabric preferences & budget</p>
               </div>
-              <Link to="/shop" className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+              <Link to="/shop" className="text-xs font-bold text-champagne hover:text-white flex items-center gap-1 transition">
                 Explore More Fits <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
               {mlRecommendations.map((product) => (
                 <ProductCard key={`ml-${product.id}`} product={product} />
               ))}
