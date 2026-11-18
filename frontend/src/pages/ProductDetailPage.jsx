@@ -33,9 +33,11 @@ export const ProductDetailPage = () => {
 
   // ML Similar Products state
   const [similarProducts, setSimilarProducts] = useState([]);
+  const [similarLoading, setSimilarLoading] = useState(true);
 
   useEffect(() => {
     setLoading(true);
+    setSimilarLoading(true);
     productService.getProductDetail(slug)
       .then((data) => {
         setProduct(data);
@@ -58,7 +60,17 @@ export const ProductDetailPage = () => {
       .then((res) => {
         setSimilarProducts(res.recommendations || []);
       })
-      .catch((err) => console.error("Failed fetching similar products:", err));
+      .catch((err) => {
+        console.error("Failed fetching similar products:", err);
+        // Fallback: fetch featured or top products if similar fails
+        productService.getProducts({ is_featured: true })
+          .then((fallbackData) => {
+            const list = fallbackData.results || fallbackData || [];
+            setSimilarProducts(list.filter(item => item.slug !== slug).slice(0, 4));
+          })
+          .catch(() => setSimilarProducts([]));
+      })
+      .finally(() => setSimilarLoading(false));
   }, [slug]);
 
   // Handle variant picking
@@ -552,27 +564,40 @@ export const ProductDetailPage = () => {
         </div>
       </section>
 
-      {/* Machine Learning Similar Styles Section */}
-      {similarProducts.length > 0 && (
-        <section className="border-t border-slate-200 pt-12 space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold tracking-wide uppercase mb-1">
-                <Cpu className="w-3 h-3" />
-                AI Content-Based Match
-              </div>
-              <h2 className="text-xl font-bold text-slate-900">Similar Styles You Might Love</h2>
-              <p className="text-xs text-slate-500">Matched by category, color harmony, fabric, and price bracket (₹299–₹1,499)</p>
+      {/* Machine Learning Similar Styles / You May Also Like Section */}
+      <section className="border-t border-slate-200 pt-12 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold tracking-wide uppercase mb-1.5">
+              <Sparkles className="w-3 h-3 text-sky-600" />
+              You May Also Like
             </div>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Similar Styles & Related Picks</h2>
+            <p className="text-xs text-slate-500">AI-matched based on category, style harmony, fabric texture, and value price range (₹299–₹1,499)</p>
           </div>
+          <Link to="/shop" className="text-xs font-bold text-sky-600 hover:text-sky-700">
+            View All Styles &rarr;
+          </Link>
+        </div>
 
+        {similarLoading ? (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n} className="h-64 bg-slate-100 rounded-2xl animate-pulse" />
+            ))}
+          </div>
+        ) : similarProducts.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
             {similarProducts.map((p) => (
               <ProductCard key={`sim-${p.id}`} product={p} />
             ))}
           </div>
-        </section>
-      )}
+        ) : (
+          <div className="p-8 text-center bg-slate-50 rounded-2xl border border-slate-100 text-xs text-slate-500">
+            No related products found in this category right now.
+          </div>
+        )}
+      </section>
 
     </div>
   );
