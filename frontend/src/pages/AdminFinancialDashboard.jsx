@@ -42,7 +42,7 @@ import { useAuth } from '../context/AuthContext';
 import { formatINR } from '../utils/currency';
 
 export const AdminFinancialDashboard = () => {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, loading: authLoading } = useAuth();
   const navigate = useNavigate();
 
   const [analytics, setAnalytics] = useState(null);
@@ -68,7 +68,7 @@ export const AdminFinancialDashboard = () => {
   const [saving, setSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState('');
 
-  const isStaffOrAdmin = isAuthenticated && (user?.is_staff || user?.role === 'ADMIN' || user?.role === 'STAFF');
+  const isStaffOrAdmin = isAuthenticated && (user?.is_staff || user?.role === 'ADMIN' || user?.role === 'STAFF' || user?.is_superuser);
 
   const fetchAnalytics = async () => {
     setLoading(true);
@@ -88,12 +88,13 @@ export const AdminFinancialDashboard = () => {
   };
 
   useEffect(() => {
+    if (authLoading) return;
     if (!isAuthenticated) {
       navigate('/login');
       return;
     }
     fetchAnalytics();
-  }, [isAuthenticated]);
+  }, [isAuthenticated, authLoading]);
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
@@ -113,6 +114,17 @@ export const AdminFinancialDashboard = () => {
       setSaving(false);
     }
   };
+
+  if (authLoading || (loading && !analytics)) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-24 text-center">
+        <div className="inline-flex items-center gap-2 p-4 bg-sky-50 text-sky-700 rounded-2xl text-xs font-bold animate-pulse">
+          <RefreshCw className="w-4 h-4 animate-spin" />
+          Loading Financial Analytics & Charts...
+        </div>
+      </div>
+    );
+  }
 
   if (!isStaffOrAdmin) {
     return (
