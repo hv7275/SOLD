@@ -93,7 +93,11 @@ export const CheckoutPage = () => {
       if (formData.paymentMethod === 'RAZORPAY') {
         const rzpData = res.razorpay;
 
-        // Load Razorpay Script dynamically if not already loaded
+        if (!rzpData || !rzpData.order_id) {
+          throw new Error("Razorpay order creation failed on backend");
+        }
+
+        // Ensure SDK script is present
         const loadScript = (src) => {
           return new Promise((resolve) => {
             if (document.querySelector(`script[src="${src}"]`)) {
@@ -110,51 +114,65 @@ export const CheckoutPage = () => {
 
         const scriptLoaded = await loadScript('https://checkout.razorpay.com/v1/checkout.js');
 
-        if (scriptLoaded && window.Razorpay && !rzpData.mock) {
-          const options = {
-            key: rzpData.key,
-            amount: rzpData.amount,
-            currency: rzpData.currency,
-            name: "Soldout Apparel",
-            description: `Order ${createdOrder.order_number}`,
-            order_id: rzpData.order_id,
-            handler: async (response) => {
-              await orderService.verifyRazorpayPayment({
+        if (!scriptLoaded || !window.Razorpay) {
+          throw new Error("Unable to load Razorpay Checkout SDK. Please check your internet connection.");
+        }
+
+        const options = {
+          key: rzpData.key || import.meta.env.VITE_RAZORPAY_KEY_ID,
+          amount: rzpData.amount,
+          currency: rzpData.currency || "INR",
+          name: "Soldout Apparel",
+          description: `Order ${createdOrder.order_number}`,
+          order_id: rzpData.order_id,
+          handler: async (response) => {
+            try {
+              // Send razorpay_payment_id, razorpay_order_id, razorpay_signature to backend verify endpoint
+              const verifyRes = await orderService.verifyRazorpayPayment({
                 order_number: createdOrder.order_number,
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature
               });
-              clearCart();
-              navigate(`/order-success?order_number=${createdOrder.order_number}`);
-            },
-            prefill: {
-              name: formData.fullName,
-              email: user.email,
-              contact: formData.phone
-            },
-            theme: { color: "#0f172a" }
-          };
-          const razorpayInstance = new window.Razorpay(options);
-          razorpayInstance.open();
-        } else {
-          // Development mock flow (if live keys not yet set)
-          await orderService.verifyRazorpayPayment({
-            order_number: createdOrder.order_number,
-            razorpay_order_id: createdOrder.razorpay_order_id || 'order_mock_test',
-            razorpay_payment_id: `pay_mock_${Date.now()}`,
-            mock: true
-          });
-          clearCart();
-          navigate(`/order-success?order_number=${createdOrder.order_number}`);
-        }
+
+              if (verifyRes.success) {
+                clearCart();
+                navigate(`/order-success?order_number=${createdOrder.order_number}`);
+              } else {
+                setOrderError(verifyRes.error || "Payment verification failed. Please contact support.");
+              }
+            } catch (vErr) {
+              setOrderError(vErr.response?.data?.error || "Payment verification error.");
+            }
+          },
+          prefill: {
+            name: formData.fullName,
+            email: user?.email || "",
+            contact: formData.phone
+          },
+          theme: { color: "#0f172a" },
+          modal: {
+            ondismiss: () => {
+              setOrderError("Payment cancelled by user. You can retry paying anytime.");
+              setIsSubmitting(false);
+            }
+          }
+        };
+
+        const razorpayInstance = new window.Razorpay(options);
+        razorpayInstance.on('payment.failed', (failedResponse) => {
+          console.error("Razorpay Payment Failed:", failedResponse.error);
+          setOrderError(`Payment Failed: ${failedResponse.error.description || failedResponse.error.reason || 'Transaction could not be completed'}`);
+          setIsSubmitting(false);
+        });
+        razorpayInstance.open();
       } else {
         // COD or other methods
         clearCart();
         navigate(`/order-success?order_number=${createdOrder.order_number}`);
       }
     } catch (err) {
-      setOrderError(err.response?.data?.error || 'Order placement failed. Please verify your details.');
+      setOrderError(err.response?.data?.error || err.message || 'Order placement failed. Please verify your details.');
     } finally {
       setIsSubmitting(false);
     }

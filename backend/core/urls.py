@@ -15,6 +15,8 @@ urlpatterns = [
     path('api/orders/', include('apps.orders.urls')),
     path('api/coupons/', include('apps.coupons.urls')),
     path('api/payments/', include('apps.payments.urls')),
+    # Direct convenience routes for /api/create-order and /api/verify-payment
+    path('api/', include('apps.payments.urls')),
     path('api/site/', include('apps.site_settings.urls')),
 ]
 

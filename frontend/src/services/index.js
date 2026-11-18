@@ -70,6 +70,15 @@ export const orderService = {
     const res = await api.post('/payments/razorpay/verify/', paymentData);
     return res.data;
   },
+  createRazorpayOrder: async ({ amount, currency = 'INR', receipt, order_number }) => {
+    const res = await api.post('/payments/razorpay/create-order/', {
+      amount,
+      currency,
+      receipt,
+      order_number
+    });
+    return res.data;
+  },
   getDeliveryOrders: async () => {
     const res = await api.get('/orders/delivery/orders/');
     return res.data;

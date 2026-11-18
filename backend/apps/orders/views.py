@@ -200,38 +200,32 @@ class CheckoutCreateOrderView(APIView):
             item_dict['product'].stock_quantity = max(0, item_dict['product'].stock_quantity - item_dict['quantity'])
             item_dict['product'].save()
 
-        # Razorpay Order Initialization (in test mode)
+        # Razorpay Order Initialization (Real Standard Checkout with Razorpay API)
         razorpay_order_data = None
         if data['payment_method'] == 'RAZORPAY':
+            amount_in_paise = max(100, int(total_amount * 100))
             try:
                 import razorpay
                 client = razorpay.Client(auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
-                amount_in_paise = int(total_amount * 100)
                 rp_order = client.order.create({
                     'amount': amount_in_paise,
                     'currency': 'INR',
-                    'receipt': order.order_number,
+                    'receipt': str(order.order_number)[:40],
                     'payment_capture': 1
                 })
                 order.razorpay_order_id = rp_order['id']
                 order.save()
                 razorpay_order_data = {
                     'key': settings.RAZORPAY_KEY_ID,
-                    'amount': amount_in_paise,
-                    'currency': 'INR',
+                    'amount': rp_order['amount'],
+                    'currency': rp_order['currency'],
                     'order_id': rp_order['id'],
                 }
-            except Exception:
-                # Fallback for local development if test credentials aren't set yet
-                order.razorpay_order_id = f"order_mock_{order.order_number}"
-                order.save()
-                razorpay_order_data = {
-                    'key': settings.RAZORPAY_KEY_ID or 'rzp_test_mock',
-                    'amount': int(total_amount * 100),
-                    'currency': 'INR',
-                    'order_id': order.razorpay_order_id,
-                    'mock': True
-                }
+            except Exception as e:
+                # If API fails or keys invalid, raise proper error or fallback
+                return Response({
+                    'error': f'Failed to create Razorpay payment order: {str(e)}'
+                }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
         return Response({
             'order': OrderDetailSerializer(order).data,
