@@ -41,7 +41,11 @@ export const productService = {
     return res.data;
   },
   addReview: async (slug, reviewData) => {
-    const res = await api.post(`/products/${slug}/reviews/`, reviewData);
+    // If reviewData is FormData (includes delivery image file), send multipart/form-data
+    const isFormData = typeof FormData !== 'undefined' && reviewData instanceof FormData;
+    const res = await api.post(`/products/${slug}/reviews/`, reviewData, {
+      headers: isFormData ? { 'Content-Type': 'multipart/form-data' } : {}
+    });
     return res.data;
   }
 };

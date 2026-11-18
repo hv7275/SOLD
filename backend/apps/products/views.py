@@ -1,6 +1,7 @@
 import django_filters
 from django.db.models import Q
 from rest_framework import generics, permissions, status
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from rest_framework.response import Response
 from .models import Category, Product, Review
 from .serializers import (
@@ -52,6 +53,7 @@ class ProductDetailView(generics.RetrieveAPIView):
 class ReviewCreateView(generics.CreateAPIView):
     serializer_class = ReviewSerializer
     permission_classes = [permissions.IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
 
     def create(self, request, *args, **kwargs):
         product_slug = kwargs.get('slug')

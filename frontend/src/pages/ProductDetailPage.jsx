@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Star, ShieldCheck, Truck, RefreshCw, Check, AlertCircle, ShoppingBag, Ruler } from 'lucide-react';
+import { Star, ShieldCheck, Truck, RefreshCw, Check, AlertCircle, ShoppingBag, Ruler, Camera, X } from 'lucide-react';
 import { productService } from '../services';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -24,8 +24,11 @@ export const ProductDetailPage = () => {
   // Review Form state
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
+  const [deliveryImage, setDeliveryImage] = useState(null);
+  const [deliveryImagePreview, setDeliveryImagePreview] = useState(null);
   const [submittingReview, setSubmittingReview] = useState(false);
   const [reviewMessage, setReviewMessage] = useState('');
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     setLoading(true);
@@ -60,14 +63,46 @@ export const ProductDetailPage = () => {
     addToCart(product, selectedVariant, quantity);
   };
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        alert('File size exceeds 5MB limit');
+        return;
+      }
+      setDeliveryImage(file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setDeliveryImagePreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeDeliveryImage = () => {
+    setDeliveryImage(null);
+    setDeliveryImagePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
     if (!comment.trim()) return;
     setSubmittingReview(true);
     try {
-      await productService.addReview(product.slug, { rating, comment });
-      setReviewMessage('Thank you! Your verified review has been posted.');
+      const formData = new FormData();
+      formData.append('rating', rating);
+      formData.append('comment', comment);
+      if (deliveryImage) {
+        formData.append('delivery_image', deliveryImage);
+      }
+
+      await productService.addReview(product.slug, formData);
+      setReviewMessage('Thank you! Your verified review and delivered item photo have been posted.');
       setComment('');
+      removeDeliveryImage();
       // Reload product to show updated review
       const updated = await productService.getProductDetail(slug);
       setProduct(updated);
@@ -404,6 +439,47 @@ export const ProductDetailPage = () => {
               required
             />
 
+            {/* Upload Delivered Item Photo */}
+            <div className="space-y-2">
+              <label className="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                <Camera className="w-3.5 h-3.5 text-sky-600" />
+                Add Photo of Delivered Item (Optional):
+              </label>
+
+              {!deliveryImagePreview ? (
+                <div
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex items-center gap-2 p-3 border-2 border-dashed border-slate-200 hover:border-sky-400 bg-slate-50 hover:bg-sky-50/50 rounded-xl cursor-pointer transition text-xs text-slate-500 font-medium"
+                >
+                  <Camera className="w-4 h-4 text-slate-400" />
+                  <span>Click to upload an image of your delivered item (JPG, PNG, WebP up to 5MB)</span>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageChange}
+                    className="hidden"
+                  />
+                </div>
+              ) : (
+                <div className="relative inline-block border border-slate-200 rounded-xl overflow-hidden p-1 bg-slate-50">
+                  <img
+                    src={deliveryImagePreview}
+                    alt="Delivered item preview"
+                    className="w-24 h-24 object-cover rounded-lg"
+                  />
+                  <button
+                    type="button"
+                    onClick={removeDeliveryImage}
+                    className="absolute top-2 right-2 bg-slate-900/80 hover:bg-rose-600 text-white p-1 rounded-full transition shadow"
+                    title="Remove photo"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              )}
+            </div>
+
             <button
               type="submit"
               disabled={submittingReview}
@@ -440,6 +516,23 @@ export const ProductDetailPage = () => {
                   {'★'.repeat(rev.rating)}{'☆'.repeat(5 - rev.rating)}
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">{rev.comment}</p>
+                {rev.delivery_image_url && (
+                  <div className="pt-2">
+                    <span className="text-[11px] font-semibold text-slate-500 block mb-1">Delivered item:</span>
+                    <a
+                      href={rev.delivery_image_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block group"
+                    >
+                      <img
+                        src={rev.delivery_image_url}
+                        alt="Customer photo of delivered item"
+                        className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl border border-slate-200 group-hover:scale-105 transition shadow-sm"
+                      />
+                    </a>
+                  </div>
+                )}
               </div>
             ))
           ) : (

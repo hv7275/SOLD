@@ -124,6 +124,7 @@ class Review(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='reviews')
     rating = models.PositiveSmallIntegerField(choices=[(i, f"{i} Stars") for i in range(1, 6)])
     comment = models.TextField()
+    delivery_image = models.ImageField(upload_to='review_deliveries/', blank=True, null=True, help_text="Customer photo of delivered item")
     is_verified_purchase = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 

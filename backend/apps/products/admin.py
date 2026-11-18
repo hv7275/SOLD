@@ -86,6 +86,13 @@ class ProductVariantAdmin(admin.ModelAdmin):
 
 @admin.register(Review)
 class ReviewAdmin(admin.ModelAdmin):
-    list_display = ('product', 'user', 'rating', 'is_verified_purchase', 'created_at')
+    list_display = ('product', 'user', 'rating', 'image_preview', 'is_verified_purchase', 'created_at')
     list_filter = ('rating', 'is_verified_purchase', 'created_at')
     search_fields = ('product__title', 'user__email', 'comment')
+    readonly_fields = ('image_preview',)
+
+    def image_preview(self, obj):
+        if obj.delivery_image:
+            return format_html('<img src="{}" style="max-height: 60px; border-radius: 6px; object-fit: cover;" />', obj.delivery_image.url)
+        return "No Delivery Photo"
+    image_preview.short_description = "Delivered Item Photo"

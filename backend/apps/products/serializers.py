@@ -28,15 +28,27 @@ class ProductVariantSerializer(serializers.ModelSerializer):
 
 class ReviewSerializer(serializers.ModelSerializer):
     user_name = serializers.SerializerMethodField()
+    delivery_image_url = serializers.SerializerMethodField()
 
     class Meta:
         model = Review
-        fields = ('id', 'rating', 'comment', 'user_name', 'is_verified_purchase', 'created_at')
-        read_only_fields = ('id', 'created_at', 'is_verified_purchase')
+        fields = ('id', 'rating', 'comment', 'delivery_image', 'delivery_image_url', 'user_name', 'is_verified_purchase', 'created_at')
+        read_only_fields = ('id', 'created_at', 'is_verified_purchase', 'delivery_image_url')
+        extra_kwargs = {
+            'delivery_image': {'write_only': True, 'required': False}
+        }
 
     def get_user_name(self, obj):
         name = f"{obj.user.first_name} {obj.user.last_name}".strip()
         return name if name else obj.user.email.split('@')[0]
+
+    def get_delivery_image_url(self, obj):
+        if obj.delivery_image:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.delivery_image.url)
+            return obj.delivery_image.url
+        return None
 
 class ProductListSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='category.name', read_only=True)
