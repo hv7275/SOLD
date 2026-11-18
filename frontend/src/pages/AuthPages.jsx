@@ -44,7 +44,11 @@ export const AuthPages = ({ mode = 'login' }) => {
       navigate(redirect);
     } catch (err) {
       console.error("Firebase Auth Error:", err);
-      if (err.code === 'auth/api-key-not-valid') {
+      if (err.code === 'auth/unauthorized-domain') {
+        setError(
+          `Domain not authorized by Firebase. To enable Google Sign-In on your local Wi-Fi, add "${window.location.hostname}" to Firebase Console -> Authentication -> Settings -> Authorized domains.`
+        );
+      } else if (err.code === 'auth/api-key-not-valid') {
         setError('Firebase API Key is invalid. Please update VITE_FIREBASE_API_KEY in frontend/.env.');
       } else {
         setError(err.message || 'Firebase Google Sign-In failed.');
