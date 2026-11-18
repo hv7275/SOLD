@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { Navbar, Footer } from './components/Navigation';
 import { CartDrawer } from './components/CartDrawer';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomePage } from './pages/HomePage';
 import { ShopPage } from './pages/ShopPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
@@ -25,20 +26,22 @@ export function App() {
             <CartDrawer />
             
             <main className="flex-1">
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/shop" element={<ShopPage />} />
-                <Route path="/products/:slug" element={<ProductDetailPage />} />
-                <Route path="/checkout" element={<CheckoutPage />} />
-                <Route path="/order-success" element={<OrderSuccessPage />} />
-                <Route path="/track" element={<OrderTrackingPage />} />
-                <Route path="/delivery-portal" element={<StaffDeliveryPortal />} />
-                <Route path="/admin-financials" element={<AdminFinancialDashboard />} />
-                <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/login" element={<AuthPages mode="login" />} />
-                <Route path="/register" element={<AuthPages mode="register" />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
+              <ErrorBoundary>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/shop" element={<ShopPage />} />
+                  <Route path="/products/:slug" element={<ProductDetailPage />} />
+                  <Route path="/checkout" element={<CheckoutPage />} />
+                  <Route path="/order-success" element={<OrderSuccessPage />} />
+                  <Route path="/track" element={<OrderTrackingPage />} />
+                  <Route path="/delivery-portal" element={<StaffDeliveryPortal />} />
+                  <Route path="/admin-financials" element={<AdminFinancialDashboard />} />
+                  <Route path="/profile" element={<ProfilePage />} />
+                  <Route path="/login" element={<AuthPages mode="login" />} />
+                  <Route path="/register" element={<AuthPages mode="register" />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </ErrorBoundary>
             </main>
 
             <Footer />
