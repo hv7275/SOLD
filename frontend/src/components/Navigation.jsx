@@ -33,9 +33,9 @@ export const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 flex-shrink-0 group">
             <img
-              src="/logo-square.jpg"
+              src="/logo-round.png"
               alt="SOLDOUT - The Ultimate E-Commerce"
-              className="w-10 h-10 rounded-full object-cover shadow-sm group-hover:scale-105 transition"
+              className="w-10 h-10 object-contain drop-shadow-sm group-hover:scale-105 transition"
             />
             <div className="flex flex-col">
               <span className="text-xl font-black tracking-wider text-slate-900 leading-none">
@@ -210,9 +210,9 @@ export const Footer = () => {
         <div>
           <div className="flex items-center gap-3 mb-3">
             <img
-              src="/logo-square.jpg"
+              src="/logo-round.png"
               alt="Soldout Logo"
-              className="w-10 h-10 rounded-full object-cover border border-amber-500/30"
+              className="w-10 h-10 object-contain drop-shadow"
             />
             <div>
               <h3 className="text-xl font-black text-white tracking-tight leading-none">SOLD<span className="text-amber-500">OUT</span></h3>
