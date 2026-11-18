@@ -31,12 +31,22 @@ export const Navbar = () => {
         <div className="flex items-center justify-between h-16 gap-4">
           
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 flex-shrink-0">
-            <span className="text-2xl font-black tracking-tight text-slate-900">
-              SOLD<span className="text-rose-600">OUT</span>
-            </span>
-            <span className="hidden sm:inline-block text-[10px] uppercase font-bold bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full">
-              ₹299–₹1499
+          <Link to="/" className="flex items-center gap-2.5 flex-shrink-0 group">
+            <img
+              src="/logo-square.jpg"
+              alt="SOLDOUT - The Ultimate E-Commerce"
+              className="w-10 h-10 rounded-full object-cover shadow-sm group-hover:scale-105 transition"
+            />
+            <div className="flex flex-col">
+              <span className="text-xl font-black tracking-wider text-slate-900 leading-none">
+                SOLD<span className="text-amber-600">OUT</span>
+              </span>
+              <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold">
+                Exclusively Yours
+              </span>
+            </div>
+            <span className="hidden sm:inline-block ml-1 text-[10px] uppercase font-bold bg-amber-50 text-amber-900 border border-amber-200 px-2 py-0.5 rounded-full">
+              ₹299–₹1,499
             </span>
           </Link>
 
@@ -198,8 +208,18 @@ export const Footer = () => {
     <footer className="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
-          <h3 className="text-xl font-black text-white tracking-tight">SOLD<span className="text-rose-500">OUT</span></h3>
-          <p className="mt-3 text-xs text-slate-400 leading-relaxed">
+          <div className="flex items-center gap-3 mb-3">
+            <img
+              src="/logo-square.jpg"
+              alt="Soldout Logo"
+              className="w-10 h-10 rounded-full object-cover border border-amber-500/30"
+            />
+            <div>
+              <h3 className="text-xl font-black text-white tracking-tight leading-none">SOLD<span className="text-amber-500">OUT</span></h3>
+              <p className="text-[9px] uppercase tracking-widest text-slate-400 font-bold mt-0.5">The Ultimate E-Commerce</p>
+            </div>
+          </div>
+          <p className="mt-2 text-xs text-slate-400 leading-relaxed">
             Honest, premium everyday apparel priced transparently between ₹299 and ₹1,499. No middlemen markup.
           </p>
           <div className="mt-4 text-xs text-slate-400">
