@@ -24,6 +24,7 @@ import {
   ResponsiveContainer,
   ComposedChart,
   Line,
+  LineChart,
   Bar,
   Area,
   AreaChart,
