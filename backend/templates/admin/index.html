@@ -1,0 +1,61 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div id="content-main">
+  {% if dashboard_metrics %}
+  <!-- Admin Summary & Live KPI Bar -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
+    
+    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+      <div style="font-size: 13px; color: #64748b; font-weight: 600; text-transform: uppercase;">Total Revenue (Paid)</div>
+      <div style="font-size: 28px; font-weight: 700; color: #0f172a; margin-top: 6px;">₹{{ dashboard_metrics.total_paid_revenue|floatformat:2 }}</div>
+      <div style="font-size: 12px; color: #10b981; margin-top: 4px;">Verified payments received</div>
+    </div>
+
+    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+      <div style="font-size: 13px; color: #64748b; font-weight: 600; text-transform: uppercase;">Total Orders</div>
+      <div style="font-size: 28px; font-weight: 700; color: #2563eb; margin-top: 6px;">{{ dashboard_metrics.total_orders_count }}</div>
+      <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Across all channels</div>
+    </div>
+
+    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+      <div style="font-size: 13px; color: #64748b; font-weight: 600; text-transform: uppercase;">Pending Fulfillment</div>
+      <div style="font-size: 28px; font-weight: 700; color: #f59e0b; margin-top: 6px;">{{ dashboard_metrics.pending_fulfillment_count }}</div>
+      <div style="font-size: 12px; color: #b45309; margin-top: 4px;">Orders awaiting dispatch</div>
+    </div>
+
+    <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+      <div style="font-size: 13px; color: #64748b; font-weight: 600; text-transform: uppercase;">Low Stock Warning</div>
+      <div style="font-size: 28px; font-weight: 700; color: {% if dashboard_metrics.low_stock_count > 0 %}#ef4444{% else %}#10b981{% endif %}; margin-top: 6px;">
+        {{ dashboard_metrics.low_stock_count }}
+      </div>
+      <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Items below threshold</div>
+    </div>
+
+  </div>
+
+  {% if dashboard_metrics.low_stock_count > 0 %}
+  <!-- Low Stock Alert Banner -->
+  <div style="background: #fef2f2; border: 1px solid #fecaca; border-left: 6px solid #ef4444; border-radius: 6px; padding: 16px 20px; margin-bottom: 24px;">
+    <div style="font-weight: 700; color: #991b1b; font-size: 15px; margin-bottom: 6px;">
+      ⚠️ Low Stock Alert: {{ dashboard_metrics.low_stock_count }} product(s) require inventory restocking!
+    </div>
+    <div style="font-size: 13px; color: #7f1d1d; display: flex; flex-wrap: wrap; gap: 12px;">
+      {% for product in dashboard_metrics.low_stock_products %}
+        <a href="/admin/products/product/{{ product.id }}/change/" style="text-decoration: underline; color: #991b1b; font-weight: 500;">
+          {{ product.title }} (Remaining: {{ product.stock_quantity }})
+        </a>
+      {% endfor %}
+      <a href="/admin/products/product/" style="font-weight: 600; text-decoration: none; color: #b91c1c; margin-left: auto;">View all products →</a>
+    </div>
+  </div>
+  {% endif %}
+  {% endif %}
+
+  <!-- Standard Django Apps List -->
+  <div class="app-list">
+    {% include "admin/app_list.html" with app_list=app_list %}
+  </div>
+</div>
+{% endblock %}
