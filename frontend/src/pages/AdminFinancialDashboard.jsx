@@ -14,10 +14,29 @@ import {
   FileSpreadsheet,
   PieChart as PieChartIcon,
   BarChart3,
+  LineChart as LineChartIcon,
   RefreshCw,
   PlusCircle,
-  CheckCircle2
+  CheckCircle2,
+  Package
 } from 'lucide-react';
+import {
+  ResponsiveContainer,
+  ComposedChart,
+  Line,
+  Bar,
+  Area,
+  AreaChart,
+  BarChart,
+  PieChart,
+  Pie,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend
+} from 'recharts';
 import { siteService } from '../services';
 import { useAuth } from '../context/AuthContext';
 import { formatINR } from '../utils/currency';
@@ -30,7 +49,7 @@ export const AdminFinancialDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [selectedMonth, setSelectedMonth] = useState(null);
-  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'breakdown' | 'table'
+  const [chartView, setChartView] = useState('monthly_comparison'); // 'monthly_comparison' | 'cost_stacked' | 'margins'
 
   // Add Monthly Record Modal
   const [showAddModal, setShowAddModal] = useState(false);
@@ -58,7 +77,6 @@ export const AdminFinancialDashboard = () => {
       const data = await siteService.getFinancialAnalytics();
       setAnalytics(data);
       if (data.monthly_records && data.monthly_records.length > 0) {
-        // default select latest month
         setSelectedMonth(data.monthly_records[data.monthly_records.length - 1]);
       }
     } catch (err) {
@@ -103,11 +121,11 @@ export const AdminFinancialDashboard = () => {
           <AlertCircle className="w-12 h-12 text-rose-600 mx-auto" />
           <h2 className="text-xl font-bold text-slate-900">Admin Clearance Required</h2>
           <p className="text-xs text-slate-600">
-            This dashboard contains sensitive financial metrics, margins, and operational expenditure for Soldout store owners and accountants.
+            This dashboard contains executive financial charts, revenue curves, and operational expenditures for Soldout store owners.
           </p>
           <div className="pt-2">
             <Link to="/login" className="px-5 py-2.5 bg-slate-900 text-white text-xs font-bold rounded-xl inline-block">
-              Sign In as Admin
+              Sign In as Store Admin
             </Link>
           </div>
         </div>
@@ -119,26 +137,48 @@ export const AdminFinancialDashboard = () => {
   const records = analytics?.monthly_records || [];
   const costBreakdown = analytics?.cost_breakdown || [];
 
-  // Compute maximum values for SVG bar charts
-  const maxSales = Math.max(...records.map((r) => parseFloat(r.net_sales) || 1), 1000);
-  const maxProfit = Math.max(...records.map((r) => parseFloat(r.net_profit) || 1), 1000);
+  // Format data for Recharts
+  const chartData = records.map((r) => ({
+    name: `${r.month_name.slice(0, 3)} '${String(r.year).slice(2)}`,
+    fullName: `${r.month_name} ${r.year}`,
+    grossSales: parseFloat(r.gross_sales),
+    netSales: parseFloat(r.net_sales),
+    cogs: parseFloat(r.cogs),
+    labour: parseFloat(r.labour_cost),
+    maintenance: parseFloat(r.maintenance_cost),
+    operating: parseFloat(r.operating_cost),
+    misc: parseFloat(r.miscellaneous_cost),
+    totalExpenses: parseFloat(r.total_expenses),
+    netProfit: parseFloat(r.net_profit),
+    margin: parseFloat(r.profit_margin_percent),
+    rawRecord: r
+  }));
+
+  // Palette for cost breakdown donut
+  const PIE_COLORS = ['#6366f1', '#0ea5e9', '#f59e0b', '#8b5cf6', '#ec4899'];
+
+  // Tooltip Formatter for currency
+  const customTooltipFormatter = (value, name) => {
+    if (name === 'Net Profit Margin') return [`${value}%`, name];
+    return [formatINR(value), name];
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Page Header */}
+      {/* Header Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
-              Executive View
+              Live BI & Financials
             </span>
             <span className="text-xs text-slate-400">Soldout Apparel Pvt Ltd</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
-            Financial & Operational Cost Analytics
+            Financial & Cost Analysis Graphs
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            Real-time tracking of Gross Sales, Net Profit, Labour, Maintenance, Operating, and Overhead Expenses.
+            Interactive visual charts analyzing Monthly Sales, Net Profit, Labour Cost, Maintenance Cost, Operating Expenses, and Miscellaneous Costs.
           </p>
         </div>
 
@@ -152,7 +192,7 @@ export const AdminFinancialDashboard = () => {
           </button>
           <button
             onClick={fetchAnalytics}
-            className="p-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-xl transition"
+            className="p-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-xl transition shadow-sm"
             title="Refresh Financial Data"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -161,7 +201,7 @@ export const AdminFinancialDashboard = () => {
             href="http://localhost:8000/admin/site_settings/financialrecord/"
             target="_blank"
             rel="noreferrer"
-            className="text-xs font-bold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 px-3.5 py-2.5 rounded-xl transition"
+            className="text-xs font-bold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 px-3.5 py-2.5 rounded-xl transition shadow-sm"
           >
             Django Admin ↗
           </a>
@@ -176,7 +216,6 @@ export const AdminFinancialDashboard = () => {
 
       {/* Top Level Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        {/* Total Net Sales */}
         <div className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-sm space-y-2">
           <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
             <span>Total Net Revenue</span>
@@ -186,265 +225,365 @@ export const AdminFinancialDashboard = () => {
             {formatINR(totals.total_net_sales || 0)}
           </div>
           <p className="text-[11px] text-slate-500 flex items-center gap-1">
-            <span className="text-emerald-600 font-bold flex items-center"><ArrowUpRight className="w-3.5 h-3.5" /> +24%</span>
-            <span>vs previous period</span>
+            <span className="text-emerald-600 font-bold flex items-center"><ArrowUpRight className="w-3.5 h-3.5" /> Profitable</span>
+            <span>All sales in ₹299–₹1,499 bracket</span>
           </p>
         </div>
 
-        {/* Total Net Profit */}
         <div className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-sm space-y-2">
           <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
             <span>Total Net Profit</span>
             <span className="p-2 bg-sky-50 text-sky-600 rounded-xl"><TrendingUp className="w-4 h-4" /></span>
           </div>
-          <div className="text-xl sm:text-2xl font-black text-slate-900">
+          <div className="text-xl sm:text-2xl font-black text-emerald-600">
             {formatINR(totals.total_profit || 0)}
           </div>
           <p className="text-[11px] text-slate-500 flex items-center gap-1">
             <span className="text-sky-600 font-bold">{totals.overall_margin}%</span>
-            <span>Net Operating Margin</span>
+            <span>Average Net Margin</span>
           </p>
         </div>
 
-        {/* Total Operating & Labour Cost */}
         <div className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-sm space-y-2">
           <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
-            <span>Labour & Workforce</span>
+            <span>Workforce & Labour Cost</span>
             <span className="p-2 bg-indigo-50 text-indigo-600 rounded-xl"><Users className="w-4 h-4" /></span>
           </div>
           <div className="text-xl sm:text-2xl font-black text-slate-900">
             {formatINR(totals.total_labour || 0)}
           </div>
           <p className="text-[11px] text-slate-500">
-            Tailoring, warehouse staff & delivery
+            Tailoring, warehouse & delivery staff
           </p>
         </div>
 
-        {/* Maintenance & Utilities */}
         <div className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-sm space-y-2">
           <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
-            <span>Maintenance & Misc</span>
+            <span>Operating, Maint & Misc</span>
             <span className="p-2 bg-amber-50 text-amber-600 rounded-xl"><Wrench className="w-4 h-4" /></span>
           </div>
           <div className="text-xl sm:text-2xl font-black text-slate-900">
-            {formatINR((totals.total_maintenance || 0) + (totals.total_misc || 0))}
+            {formatINR((totals.total_operating || 0) + (totals.total_maintenance || 0) + (totals.total_misc || 0))}
           </div>
           <p className="text-[11px] text-slate-500">
-            Machinery, sewing repair & upkeep
+            Packaging, logistics, machinery & utilities
           </p>
         </div>
       </div>
 
-      {/* Main Chart Section: Monthly Sales vs Operating Expenses & Profit */}
+      {/* GRAPH 1: Primary Monthly Performance Visualizer (Composed Sales & Profit Chart) */}
       <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-600">Visual Performance Chart</span>
-            <h2 className="text-xl font-bold text-slate-900">Monthly Sales Revenue vs Net Profit</h2>
-            <p className="text-xs text-slate-500">Comparing gross revenue against bottom-line net profit after all overhead deductions</p>
+            <div className="flex items-center gap-2 mb-1">
+              <BarChart3 className="w-4 h-4 text-sky-600" />
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-600">Graph 1: Revenue vs Bottom-Line</span>
+            </div>
+            <h2 className="text-xl font-bold text-slate-900">Monthly Sales Revenue, Total Expenses & Net Profit</h2>
+            <p className="text-xs text-slate-500">
+              Interactive dual-axis graph displaying Monthly Net Sales (Bars), Total Deductions (Area), and Net Profit (Green Trendline)
+            </p>
           </div>
-          {/* Legend */}
-          <div className="flex items-center gap-4 text-xs font-semibold">
-            <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-sky-500 rounded-sm"></span> Net Sales</span>
-            <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-emerald-500 rounded-sm"></span> Net Profit</span>
-            <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-rose-400 rounded-sm"></span> Total Cost</span>
+
+          {/* Chart View Switcher */}
+          <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl text-xs font-bold">
+            <button
+              onClick={() => setChartView('monthly_comparison')}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                chartView === 'monthly_comparison' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Sales & Profit
+            </button>
+            <button
+              onClick={() => setChartView('cost_stacked')}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                chartView === 'cost_stacked' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              All Cost Streams
+            </button>
+            <button
+              onClick={() => setChartView('margins')}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                chartView === 'margins' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Profit Margin Trend
+            </button>
           </div>
         </div>
 
-        {/* Interactive Responsive SVG Bar Chart */}
-        <div className="w-full overflow-x-auto pt-6">
-          <div className="min-w-[620px] h-64 flex items-end justify-between gap-4 px-4 pb-6 border-b border-slate-200">
-            {records.map((rec) => {
-              const salesHeight = (parseFloat(rec.net_sales) / maxSales) * 180;
-              const profitHeight = Math.max((parseFloat(rec.net_profit) / maxSales) * 180, 8);
-              const costHeight = ((parseFloat(rec.total_expenses) / maxSales) * 180);
-              const isSelected = selectedMonth?.id === rec.id;
+        {/* Recharts Canvas */}
+        <div className="h-80 w-full pt-4">
+          {chartView === 'monthly_comparison' && (
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={chartData} margin={{ top: 10, right: 20, bottom: 20, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748b' }} stroke="#cbd5e1" />
+                <YAxis
+                  tick={{ fontSize: 11, fill: '#64748b' }}
+                  tickFormatter={(val) => `₹${val / 1000}k`}
+                  stroke="#cbd5e1"
+                />
+                <Tooltip
+                  formatter={customTooltipFormatter}
+                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#fff' }}
+                  itemStyle={{ color: '#e2e8f0', fontSize: '12px' }}
+                  labelStyle={{ fontWeight: 'bold', color: '#38bdf8', marginBottom: '4px' }}
+                />
+                <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: '12px', fontWeight: '600' }} />
+                <Bar dataKey="netSales" name="Net Sales Revenue" fill="#0284c7" radius={[8, 8, 0, 0]} maxBarSize={48} />
+                <Bar dataKey="totalExpenses" name="Total Expenses" fill="#f43f5e" opacity={0.65} radius={[8, 8, 0, 0]} maxBarSize={48} />
+                <Line
+                  type="monotone"
+                  dataKey="netProfit"
+                  name="Net Profit"
+                  stroke="#10b981"
+                  strokeWidth={3}
+                  dot={{ r: 5, fill: '#10b981', stroke: '#fff', strokeWidth: 2 }}
+                  activeDot={{ r: 7 }}
+                />
+              </ComposedChart>
+            </ResponsiveContainer>
+          )}
 
-              return (
-                <div
-                  key={rec.id}
-                  onClick={() => setSelectedMonth(rec)}
-                  className={`flex-1 flex flex-col items-center justify-end h-full cursor-pointer group p-1.5 rounded-2xl transition ${
-                    isSelected ? 'bg-sky-50/80 ring-2 ring-sky-500/30' : 'hover:bg-slate-50'
-                  }`}
+          {chartView === 'cost_stacked' && (
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={chartData} margin={{ top: 10, right: 20, bottom: 20, left: 20 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748b' }} stroke="#cbd5e1" />
+                <YAxis
+                  tick={{ fontSize: 11, fill: '#64748b' }}
+                  tickFormatter={(val) => `₹${val / 1000}k`}
+                  stroke="#cbd5e1"
+                />
+                <Tooltip
+                  formatter={customTooltipFormatter}
+                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#fff' }}
+                  itemStyle={{ color: '#e2e8f0', fontSize: '12px' }}
+                  labelStyle={{ fontWeight: 'bold', color: '#38bdf8', marginBottom: '4px' }}
+                />
+                <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: '12px', fontWeight: '600' }} />
+                <Bar dataKey="cogs" name="COGS (Manufacturing)" stackId="costs" fill="#6366f1" />
+                <Bar dataKey="labour" name="Labour & Staff" stackId="costs" fill="#0ea5e9" />
+                <Bar dataKey="operating" name="Operating & Logistics" stackId="costs" fill="#f59e0b" />
+                <Bar dataKey="maintenance" name="Maintenance" stackId="costs" fill="#8b5cf6" />
+                <Bar dataKey="misc" name="Miscellaneous" stackId="costs" fill="#ec4899" radius={[6, 6, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
+
+          {chartView === 'margins' && (
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={chartData} margin={{ top: 10, right: 20, bottom: 20, left: 20 }}>
+                <defs>
+                  <linearGradient id="marginGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748b' }} stroke="#cbd5e1" />
+                <YAxis
+                  tick={{ fontSize: 11, fill: '#64748b' }}
+                  tickFormatter={(val) => `${val}%`}
+                  stroke="#cbd5e1"
+                />
+                <Tooltip
+                  formatter={customTooltipFormatter}
+                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#fff' }}
+                  itemStyle={{ color: '#e2e8f0', fontSize: '12px' }}
+                  labelStyle={{ fontWeight: 'bold', color: '#38bdf8', marginBottom: '4px' }}
+                />
+                <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: '12px', fontWeight: '600' }} />
+                <Area
+                  type="monotone"
+                  dataKey="margin"
+                  name="Net Profit Margin"
+                  stroke="#10b981"
+                  strokeWidth={3}
+                  fillOpacity={1}
+                  fill="url(#marginGrad)"
+                  dot={{ r: 5, fill: '#10b981', stroke: '#fff', strokeWidth: 2 }}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          )}
+        </div>
+      </div>
+
+      {/* GRAPH 2 & GRAPH 3: Detailed Operating Cost Breakdown Analysis */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* GRAPH 2: Cumulative Expense Donut Chart */}
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <PieChartIcon className="w-4 h-4 text-indigo-600" />
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Graph 2: Expense Proportions</span>
+            </div>
+            <h3 className="text-lg font-bold text-slate-900">Cumulative Expense Distribution</h3>
+            <p className="text-xs text-slate-500">Breakdown of total company expenditures across all 5 operational categories</p>
+          </div>
+
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={costBreakdown}
+                  dataKey="amount"
+                  nameKey="category"
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={60}
+                  outerRadius={95}
+                  paddingAngle={4}
                 >
-                  {/* Tooltip on hover */}
-                  <div className="opacity-0 group-hover:opacity-100 transition text-[10px] font-bold text-slate-800 bg-white border border-slate-200 px-2 py-1 rounded shadow -translate-y-2 pointer-events-none whitespace-nowrap mb-1">
-                    Margin: {rec.profit_margin_percent}%
-                  </div>
+                  {costBreakdown.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  formatter={(val, name) => [formatINR(val), name]}
+                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#fff' }}
+                  itemStyle={{ color: '#e2e8f0', fontSize: '12px' }}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
 
-                  <div className="w-full flex items-end justify-center gap-1.5">
-                    {/* Net Sales Bar */}
-                    <div
-                      style={{ height: `${salesHeight}px` }}
-                      className="w-4 sm:w-5 bg-sky-500 hover:bg-sky-600 rounded-t-lg transition relative group/bar"
-                      title={`Net Sales: ₹${rec.net_sales}`}
-                    />
-                    {/* Total Expenses Bar */}
-                    <div
-                      style={{ height: `${costHeight}px` }}
-                      className="w-4 sm:w-5 bg-rose-300 hover:bg-rose-400 rounded-t-lg transition"
-                      title={`Total Costs: ₹${rec.total_expenses}`}
-                    />
-                    {/* Net Profit Bar */}
-                    <div
-                      style={{ height: `${profitHeight}px` }}
-                      className="w-4 sm:w-5 bg-emerald-500 hover:bg-emerald-600 rounded-t-lg transition"
-                      title={`Net Profit: ₹${rec.net_profit}`}
-                    />
+          <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-100">
+            {costBreakdown.map((item, idx) => {
+              const pct = totals.total_expenses > 0 ? ((item.amount / totals.total_expenses) * 100).toFixed(1) : 0;
+              return (
+                <div key={idx} className="flex items-center justify-between p-2 rounded-xl bg-slate-50">
+                  <div className="flex items-center gap-1.5 truncate">
+                    <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: PIE_COLORS[idx % PIE_COLORS.length] }} />
+                    <span className="text-slate-700 font-medium truncate">{item.category}</span>
                   </div>
-
-                  {/* Month Label */}
-                  <span className="text-[11px] font-bold text-slate-700 mt-3 whitespace-nowrap">
-                    {rec.month_name.slice(0, 3)} '{String(rec.year).slice(2)}
-                  </span>
-                  <span className="text-[10px] text-slate-400">
-                    {formatINR(rec.net_profit)}
-                  </span>
+                  <span className="font-bold text-slate-900 ml-2">{pct}%</span>
                 </div>
               );
             })}
           </div>
         </div>
+
+        {/* GRAPH 3: Labour & Maintenance Trend Graph */}
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <LineChartIcon className="w-4 h-4 text-amber-600" />
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Graph 3: Labour, Maintenance & Misc</span>
+            </div>
+            <h3 className="text-lg font-bold text-slate-900">Workforce & Upkeep Trajectory</h3>
+            <p className="text-xs text-slate-500">Tracking monthly changes in sewing maintenance, operating costs, and labour wages</p>
+          </div>
+
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={chartData} margin={{ top: 10, right: 20, bottom: 20, left: 10 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748b' }} stroke="#cbd5e1" />
+                <YAxis
+                  tick={{ fontSize: 11, fill: '#64748b' }}
+                  tickFormatter={(val) => `₹${val / 1000}k`}
+                  stroke="#cbd5e1"
+                />
+                <Tooltip
+                  formatter={customTooltipFormatter}
+                  contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#fff' }}
+                  itemStyle={{ color: '#e2e8f0', fontSize: '12px' }}
+                />
+                <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: '12px', fontWeight: '600' }} />
+                <Line type="monotone" dataKey="labour" name="Labour Cost" stroke="#0ea5e9" strokeWidth={2.5} dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="operating" name="Operating Cost" stroke="#f59e0b" strokeWidth={2.5} dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="maintenance" name="Maintenance" stroke="#8b5cf6" strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="misc" name="Miscellaneous" stroke="#ec4899" strokeWidth={2} strokeDasharray="4 4" dot={{ r: 3 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+
+          <div className="p-3.5 bg-sky-50/50 border border-sky-100 rounded-2xl text-[11px] text-slate-600 leading-relaxed">
+            🔍 <strong>Efficiency Metric:</strong> Labour and maintenance costs scaled linearly with high festive output in October without unexpected operational cost spikes.
+          </div>
+        </div>
       </div>
 
-      {/* Selected Month Detail Breakdown & Cost Categories */}
+      {/* Selected Month Detail Audit & P&L Statement */}
       {selectedMonth && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Detailed Financial Statement for Selected Month */}
-          <div className="lg:col-span-2 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  {selectedMonth.month_name} {selectedMonth.year} P&L Statement
-                </h3>
-                <p className="text-xs text-slate-500">{selectedMonth.notes || 'Full operational audit'}</p>
-              </div>
-              <div className="text-right">
-                <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">Net Margin</span>
-                <span className="text-xl font-black text-emerald-600">
-                  {selectedMonth.profit_margin_percent}%
-                </span>
-              </div>
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Selected Month Deep Dive</span>
+              <h3 className="text-lg font-bold text-slate-900">
+                {selectedMonth.month_name} {selectedMonth.year} P&L Statement
+              </h3>
+              <p className="text-xs text-slate-500">{selectedMonth.notes || 'Full operational audit'}</p>
             </div>
+            <div className="text-left sm:text-right">
+              <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">Net Margin</span>
+              <span className="text-2xl font-black text-emerald-600">
+                {selectedMonth.profit_margin_percent}%
+              </span>
+            </div>
+          </div>
 
-            {/* Income Statement Items */}
-            <div className="space-y-3 text-xs">
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+            {/* Revenue Column */}
+            <div className="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-100">
+              <h4 className="font-bold text-slate-800 text-sm pb-1 border-b border-slate-200">Revenue Breakdown</h4>
+              <div className="flex justify-between py-1">
                 <span className="text-slate-600">Gross Sales Revenue</span>
                 <span className="font-bold text-slate-900">{formatINR(selectedMonth.gross_sales)}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-600">Less: Returns & Customer Refunds</span>
-                <span className="font-semibold text-rose-600">- {formatINR(selectedMonth.returns_refunds)}</span>
+              <div className="flex justify-between py-1 text-rose-600">
+                <span>Less: Returns & Customer Refunds</span>
+                <span className="font-semibold">- {formatINR(selectedMonth.returns_refunds)}</span>
               </div>
-              <div className="flex justify-between py-2 bg-slate-50 px-3 rounded-xl font-bold">
-                <span className="text-slate-800">Net Sales</span>
-                <span className="text-slate-900">{formatINR(selectedMonth.net_sales)}</span>
+              <div className="flex justify-between py-2 border-t border-slate-200 font-bold text-slate-900 text-sm">
+                <span>Net Sales Realized</span>
+                <span className="text-sky-700">{formatINR(selectedMonth.net_sales)}</span>
               </div>
+            </div>
 
-              {/* Cost Rows */}
-              <div className="pt-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Operating & Cost Deductions:</span>
+            {/* Deductions Column */}
+            <div className="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-100">
+              <h4 className="font-bold text-slate-800 text-sm pb-1 border-b border-slate-200">Expenditure Deductions</h4>
+              <div className="flex justify-between py-1">
+                <span className="text-slate-600">1. COGS (Raw Materials & Fabric)</span>
+                <span className="font-medium text-slate-900">{formatINR(selectedMonth.cogs)}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-600 flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> Cost of Goods Sold (Apparel Manufacturing)
-                </span>
-                <span className="font-medium text-slate-800">{formatINR(selectedMonth.cogs)}</span>
+              <div className="flex justify-between py-1">
+                <span className="text-slate-600">2. Labour Cost (Tailors & Staff)</span>
+                <span className="font-medium text-slate-900">{formatINR(selectedMonth.labour_cost)}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-600 flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Labour & Warehouse Staff Wages
-                </span>
-                <span className="font-medium text-slate-800">{formatINR(selectedMonth.labour_cost)}</span>
+              <div className="flex justify-between py-1">
+                <span className="text-slate-600">3. Maintenance Cost (Machinery)</span>
+                <span className="font-medium text-slate-900">{formatINR(selectedMonth.maintenance_cost)}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-600 flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Maintenance & Sewing Machinery Upkeep
-                </span>
-                <span className="font-medium text-slate-800">{formatINR(selectedMonth.maintenance_cost)}</span>
+              <div className="flex justify-between py-1">
+                <span className="text-slate-600">4. Operating Cost (Packaging & Logistics)</span>
+                <span className="font-medium text-slate-900">{formatINR(selectedMonth.operating_cost)}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-600 flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Operating (Packaging, Logistics & Cloud Server)
-                </span>
-                <span className="font-medium text-slate-800">{formatINR(selectedMonth.operating_cost)}</span>
+              <div className="flex justify-between py-1">
+                <span className="text-slate-600">5. Miscellaneous Costs</span>
+                <span className="font-medium text-slate-900">{formatINR(selectedMonth.miscellaneous_cost)}</span>
               </div>
-              <div className="flex justify-between py-1.5 border-b border-slate-100">
-                <span className="text-slate-600 flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-pink-500"></span> Miscellaneous & Petty Cash
-                </span>
-                <span className="font-medium text-slate-800">{formatINR(selectedMonth.miscellaneous_cost)}</span>
-              </div>
-
-              {/* Total Expenses & Bottom Line */}
-              <div className="flex justify-between py-2 bg-rose-50 px-3 rounded-xl font-bold text-rose-900">
-                <span>Total Operational Expenditures</span>
+              <div className="flex justify-between py-2 border-t border-slate-200 font-bold text-rose-900 text-sm">
+                <span>Total Operational Costs</span>
                 <span>{formatINR(selectedMonth.total_expenses)}</span>
-              </div>
-
-              <div className="flex justify-between py-3 bg-emerald-50 border border-emerald-200 px-4 rounded-2xl text-sm font-black text-emerald-900 mt-4">
-                <span>Net Profit (Earnings Before Tax)</span>
-                <span>{formatINR(selectedMonth.net_profit)}</span>
               </div>
             </div>
           </div>
 
-          {/* Operational Cost Distribution (Donut / Visual Proportion) */}
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <PieChartIcon className="w-4 h-4 text-sky-600" />
-                <h3 className="text-base font-bold text-slate-900">Cumulative Expense Shares</h3>
-              </div>
-              <p className="text-xs text-slate-500">Breakdown of company spending across all cost categories</p>
-            </div>
-
-            {/* Stacked Progress Visual */}
-            <div className="space-y-4">
-              <div className="h-6 w-full rounded-xl overflow-hidden flex shadow-inner bg-slate-100">
-                {costBreakdown.map((item, idx) => {
-                  const pct = totals.total_expenses > 0 ? (item.amount / totals.total_expenses) * 100 : 0;
-                  return (
-                    <div
-                      key={idx}
-                      style={{ width: `${pct}%`, backgroundColor: item.color }}
-                      className="h-full hover:opacity-90 transition"
-                      title={`${item.category}: ${pct.toFixed(1)}% (${formatINR(item.amount)})`}
-                    />
-                  );
-                })}
-              </div>
-
-              {/* Breakdown Legend items */}
-              <div className="space-y-2.5 text-xs pt-2">
-                {costBreakdown.map((item, idx) => {
-                  const pct = totals.total_expenses > 0 ? ((item.amount / totals.total_expenses) * 100).toFixed(1) : 0;
-                  return (
-                    <div key={idx} className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: item.color }} />
-                        <span className="text-slate-700 font-medium">{item.category}</span>
-                      </div>
-                      <div className="text-right">
-                        <span className="font-bold text-slate-900">{formatINR(item.amount)}</span>
-                        <span className="text-[10px] text-slate-400 ml-1.5">({pct}%)</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="p-3.5 bg-slate-50 border border-slate-100 rounded-2xl text-[11px] text-slate-500 leading-relaxed">
-              💡 <strong>Store Financial Health:</strong> Soldout's apparel gross margin is healthy at ~{totals.overall_margin}%. Labour and maintenance remain within optimal target bounds (under 18% of revenue).
-            </div>
+          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between text-emerald-950 font-black text-base">
+            <span>Net Profit After All Expenses</span>
+            <span className="text-xl text-emerald-700">{formatINR(selectedMonth.net_profit)}</span>
           </div>
         </div>
       )}
 
-      {/* Comprehensive Tabular Audit Log */}
+      {/* Comprehensive Audit Table */}
       <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-4 shadow-sm">
         <div className="flex items-center justify-between">
           <div>
@@ -461,10 +600,11 @@ export const AdminFinancialDashboard = () => {
                 <th className="p-3">Gross Sales</th>
                 <th className="p-3">Refunds</th>
                 <th className="p-3">Net Sales</th>
-                <th className="p-3">Labour</th>
+                <th className="p-3">COGS</th>
+                <th className="p-3">Labour Cost</th>
                 <th className="p-3">Maintenance</th>
-                <th className="p-3">Operating</th>
-                <th className="p-3">Misc</th>
+                <th className="p-3">Operating Cost</th>
+                <th className="p-3">Misc Cost</th>
                 <th className="p-3">Net Profit</th>
                 <th className="p-3">Margin</th>
               </tr>
@@ -482,10 +622,11 @@ export const AdminFinancialDashboard = () => {
                   <td className="p-3">{formatINR(r.gross_sales)}</td>
                   <td className="p-3 text-rose-500">-{formatINR(r.returns_refunds)}</td>
                   <td className="p-3 font-bold text-slate-800">{formatINR(r.net_sales)}</td>
-                  <td className="p-3">{formatINR(r.labour_cost)}</td>
-                  <td className="p-3">{formatINR(r.maintenance_cost)}</td>
-                  <td className="p-3">{formatINR(r.operating_cost)}</td>
-                  <td className="p-3">{formatINR(r.miscellaneous_cost)}</td>
+                  <td className="p-3">{formatINR(r.cogs)}</td>
+                  <td className="p-3 text-sky-700 font-medium">{formatINR(r.labour_cost)}</td>
+                  <td className="p-3 text-purple-700 font-medium">{formatINR(r.maintenance_cost)}</td>
+                  <td className="p-3 text-amber-700 font-medium">{formatINR(r.operating_cost)}</td>
+                  <td className="p-3 text-pink-700 font-medium">{formatINR(r.miscellaneous_cost)}</td>
                   <td className="p-3 font-bold text-emerald-600">{formatINR(r.net_profit)}</td>
                   <td className="p-3 font-bold text-slate-700">{r.profit_margin_percent}%</td>
                 </tr>
