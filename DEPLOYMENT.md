@@ -9,21 +9,20 @@ This repository is pre-configured for direct cloud deployment with **zero lock-i
 
 ## Part 1: Database Setup (Supabase)
 
-1. Sign up / Log in to [Supabase](https://supabase.com/).
-2. Click **New Project**:
-   - **Name**: `soldout-ecommerce` (or any name)
-   - **Database Password**: Set a strong password (save this, you'll need it).
-   - **Region**: Choose closest to you (e.g. `ap-south-1` Mumbai / Singapore).
-3. Once the database is provisioned, go to **Project Settings** (gear icon) > **Database**.
-4. Scroll to **Connection string**:
-   - Choose **URI** tab.
-   - Select **Mode: Transaction** (or **Session**; port `5432` or `6543`).
-   - Copy the URI string. It will look like:
-     ```
-     postgresql://postgres.[project-ref]:[YOUR-PASSWORD]@aws-0-ap-south-1.pooler.supabase.com:6543/postgres
-     ```
-   - Replace `[YOUR-PASSWORD]` with your actual database password.
-   - Append `?sslmode=require` if not already present.
+Your Supabase project is already provisioned!
+- **Project Ref**: `fpjrzmynezobokcqabzt`
+- **Region**: `ap-south-1` (AWS Mumbai)
+- **Pooler Host**: `aws-0-ap-south-1.pooler.supabase.com`
+- **Port**: `5432` (Session pooler mode for Django migrations) or `6543` (Transaction pooler mode)
+
+### Connection String for Render:
+Use this exact connection string in your Render Environment Variables for `DATABASE_URL`:
+```env
+DATABASE_URL=postgresql://postgres.fpjrzmynezobokcqabzt:pKUXv5ZJiBVadT6J@aws-0-ap-south-1.pooler.supabase.com:5432/postgres?sslmode=require
+```
+
+> [!NOTE]
+> All tables and seed data (Superuser, Staff, Delivery Partner, Categories, and Products) are already migrated into this Supabase database.
 
 ---
 
