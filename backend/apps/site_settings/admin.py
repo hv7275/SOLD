@@ -21,8 +21,9 @@ class FinancialRecordAdmin(admin.ModelAdmin):
     net_sales_formatted.short_description = "Net Sales"
 
     def net_profit_formatted(self, obj):
-        color = "green" if obj.net_profit >= 0 else "red"
-        return format_html('<span style="color: {}; font-weight: bold;">₹{:,.2f}</span>', color, obj.net_profit)
+        color = "#16a34a" if obj.net_profit >= 0 else "#dc2626"
+        val_str = f"₹{obj.net_profit:,.2f}"
+        return format_html('<span style="color: {}; font-weight: bold;">{}</span>', color, val_str)
     net_profit_formatted.short_description = "Net Profit"
 
     def margin_display(self, obj):
