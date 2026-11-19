@@ -33,7 +33,7 @@ export const CartDrawer = () => {
 
       <div className="fixed inset-y-0 right-0 max-w-full flex w-full sm:w-auto">
         {/* Mobile Full-Width & Desktop Slide-out Drawer */}
-        <div className="w-full sm:w-96 sm:max-w-md bg-midnight-surface border-l border-ocean/50 shadow-2xl flex flex-col text-white h-full">
+        <div className="w-full sm:w-96 bg-midnight-surface border-l border-ocean/50 shadow-2xl flex flex-col text-white h-full">
           
           {/* Header */}
           <div className="p-4 sm:p-5 border-b border-ocean/40 flex items-center justify-between bg-midnight">

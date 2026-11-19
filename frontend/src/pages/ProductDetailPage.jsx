@@ -178,7 +178,7 @@ export const ProductDetailPage = () => {
         
         {/* Gallery */}
         <div className="space-y-4">
-          <div className="relative aspect-square rounded-3xl overflow-hidden bg-midnight-surface border border-ocean/50 shadow-2xl">
+          <div className="w-full max-w-xs mx-auto rounded-3xl overflow-hidden bg-midnight-surface border border-ocean/50 shadow-2xl">
             <img
               src={fullImgUrl}
               alt={product.title}
@@ -578,13 +578,13 @@ export const ProductDetailPage = () => {
         </div>
 
         {similarLoading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {[1, 2, 3, 4].map((n) => (
               <div key={n} className="h-64 bg-midnight-surface rounded-2xl animate-pulse border border-ocean/30" />
             ))}
           </div>
         ) : similarProducts.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {similarProducts.map((p) => (
               <ProductCard key={`sim-${p.id}`} product={p} />
             ))}

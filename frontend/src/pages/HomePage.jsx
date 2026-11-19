@@ -37,7 +37,7 @@ export const HomePage = () => {
       
       {/* Hero Banner Section */}
       <section className="relative overflow-hidden bg-midnight text-white rounded-3xl mx-4 sm:mx-8 mt-6 shadow-2xl border border-ocean/50">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 items-center min-h-[480px]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center min-h-[480px]">
           <div className="p-8 sm:p-12 lg:p-16 space-y-6 z-10">
             {/* Deep Ocean Blue Pill Badge with Bright Blue Text */}
             <span className="badge-ocean-pill">
@@ -84,7 +84,7 @@ export const HomePage = () => {
               <img
                 src={heroImg}
                 alt="SOLDOUT Everyday Quality Clothing"
-                className="w-64 h-64 sm:w-80 sm:h-80 object-contain drop-shadow-2xl transition duration-500 hover:scale-105"
+                className="w-full max-w-xs h-auto object-contain drop-shadow-2xl transition duration-500 hover:scale-105"
                 onError={(e) => {
                   e.target.src = '/logo-round.png';
                 }}

@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { Navbar, Footer } from './components/Navigation';
+import { BottomNav } from './components/BottomNav';
 import { CartDrawer } from './components/CartDrawer';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomePage } from './pages/HomePage';
@@ -24,6 +25,7 @@ export function App() {
           <div className="min-h-screen flex flex-col bg-midnight text-white selection:bg-champagne selection:text-midnight">
             <Navbar />
             <CartDrawer />
+          <BottomNav />
             
             <main className="flex-1">
               <ErrorBoundary>
