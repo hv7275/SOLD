@@ -55,7 +55,7 @@ export const Navbar = () => {
               <img
                 src="/logo-round.png"
                 alt="SOLDOUT - Men's Apparel"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain drop-shadow-md group-hover:scale-105 transition"
+                className="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow-md group-hover:scale-105 transition"
               />
               <div className="flex flex-col">
                 <span className="text-lg sm:text-xl font-black tracking-widest text-white leading-none font-sans">

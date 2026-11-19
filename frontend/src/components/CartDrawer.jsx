@@ -108,7 +108,7 @@ export const CartDrawer = () => {
                         <div className="flex items-center border border-ocean/60 rounded-xl bg-midnight-surface overflow-hidden">
                           <button
                             onClick={() => updateQuantity(item.product.id, item.variantId, item.quantity - 1)}
-                            className="min-h-[38px] min-w-[38px] flex items-center justify-center text-slate-200 hover:bg-ocean/40 active:scale-95 transition"
+                            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-200 hover:bg-ocean/40 active:scale-95 transition"
                             aria-label="Decrease quantity"
                           >
                             <Minus className="w-3.5 h-3.5" />
@@ -116,7 +116,7 @@ export const CartDrawer = () => {
                           <span className="w-8 text-center text-xs font-bold text-white select-none">{item.quantity}</span>
                           <button
                             onClick={() => updateQuantity(item.product.id, item.variantId, item.quantity + 1)}
-                            className="min-h-[38px] min-w-[38px] flex items-center justify-center text-slate-200 hover:bg-ocean/40 active:scale-95 transition"
+                            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-200 hover:bg-ocean/40 active:scale-95 transition"
                             aria-label="Increase quantity"
                           >
                             <Plus className="w-3.5 h-3.5" />

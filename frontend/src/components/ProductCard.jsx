@@ -9,7 +9,7 @@ export const ProductCard = ({ product }) => {
     : `${API_BASE_URL}${product.primary_image || ''}`;
 
   return (
-    <div className="group relative bg-midnight-surface border border-ocean/40 rounded-2xl overflow-hidden hover:border-champagne/60 hover:shadow-2xl hover:shadow-black/50 transition duration-300 flex flex-col justify-between">
+    <div className="group relative bg-midnight-surface border border-ocean/40 rounded-2xl overflow-hidden hover:border-champagne/60 hover:shadow-2xl hover:shadow-black/50 transition duration-300 flex flex-col justify-between max-w-xs w-full">
       <div>
         {/* Image Container */}
         <div className="relative aspect-square overflow-hidden bg-midnight">
